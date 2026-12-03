@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On-demand delivery – pick your own captain | Snova</title>
+  <meta name="description" content="Snova is an on-demand delivery app in the UAE. Pick the captain you want and follow your delivery live.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="alternate" hreflang="ar" href="ar/index.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loader" id="loader"><img src="assets/logo.png" alt=""><span></span></div>
+<div class="scroll-progress" id="progress"></div>
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" aria-label="Snova"><img src="assets/logo.png" alt="Snova" class="logo__img" width="46" height="46"><span class="logo__text">Snova</span></a>
+    <nav class="nav" id="nav">
+      <a href="about.html">About</a>
+      <div class="dd">
+        <button class="dd__btn" type="button" aria-expanded="false">Send a Package<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd__menu dd__menu--c1"><p class="dd__title">Delivery options</p><div class="dd__grid"><a href="delivery-urgent.html"><i></i>Urgent Delivery</a><a href="delivery-normal.html"><i></i>Normal Delivery</a><a href="delivery-24h.html"><i></i>Within 24h</a></div></div>
+      </div><div class="dd">
+        <button class="dd__btn" type="button" aria-expanded="false">Where We Deliver<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd__menu dd__menu--c2"><p class="dd__title">Explore locations</p><div class="dd__grid"><a href="deliver-dubai.html"><i></i>Dubai</a><a href="deliver-abu-dhabi.html"><i></i>Abu Dhabi</a><a href="deliver-sharjah.html"><i></i>Sharjah</a><a href="deliver-ajman.html"><i></i>Ajman</a><a href="deliver-ras-al-khaimah.html"><i></i>Ras Al Khaimah</a><a href="deliver-fujairah.html"><i></i>Fujairah</a><a href="deliver-umm-al-quwain.html"><i></i>Umm Al Quwain</a><a href="deliver-al-ain.html"><i></i>Al Ain</a></div></div>
+      </div><div class="dd">
+        <button class="dd__btn" type="button" aria-expanded="false">What Can You Send<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd__menu dd__menu--c2"><p class="dd__title">Explore deliveries</p><div class="dd__grid"><a href="send-documents.html"><i></i>Documents</a><a href="send-flowers.html"><i></i>Flowers</a><a href="send-pharmacy.html"><i></i>Pharmacy</a><a href="send-gifts.html"><i></i>Gifts</a><a href="send-food.html"><i></i>Food</a><a href="send-electronics.html"><i></i>Electronics</a><a href="send-clothes.html"><i></i>Clothes</a><a href="send-groceries.html"><i></i>Groceries</a><a href="send-small-box.html"><i></i>Small box</a><a href="send-furniture.html"><i></i>Furniture</a><a href="send-roadside-assistance.html"><i></i>Roadside Assistance</a><a href="send-car-wash.html"><i></i>Car Wash</a><a href="send-water-delivery.html"><i></i>Water Delivery</a></div></div>
+      </div><div class="dd">
+        <button class="dd__btn" type="button" aria-expanded="false">Join the Community<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd__menu dd__menu--c1"><p class="dd__title">The app for everyone</p><div class="dd__grid"><a href="business.html"><i></i>Snova for Companies</a><a href="employees.html"><i></i>Company employees</a><a href="fleet-dashboard.html"><i></i>Company dashboard</a><a href="become-captain.html"><i></i>Become a Captain</a><a href="referral.html"><i></i>Referral link – earn 15%</a></div></div>
+      </div>
+      <a href="contact.html" class="nav__mobile-only">Contact</a>
+      <div class="lang lang--mobile"><a href="ar/index.html" class="lang__btn" lang="ar">العربية</a><span class="lang__btn is-active">EN</span></div>
+    </nav>
+    <div class="header__actions">
+      <div class="lang"><a href="ar/index.html" class="lang__btn" lang="ar">العربية</a><span class="lang__btn is-active">EN</span></div>
+      <a href="apps.html" class="btn btn--primary btn--sm btn--shine">Get the app</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="top">
+
+<section class="hero">
+  <div class="hero__glow"></div><div class="hero__grid-bg"></div>
+  <div class="container hero__grid">
+    <div class="hero__text anim-stagger">
+      <span class="pill pill--light"><span class="dot-live"></span> On-demand delivery across the UAE</span>
+      <h1>You pick the captain<br>who delivers <span class="grad-text">your order</span></h1>
+      <p class="hero__lead">Set up your order and see its price upfront. Captains who are ready to take it send their offers, and you choose. You pay once you agree, then follow the delivery live.</p>
+      <div class="hero__btns"><a href="#" class="store-btn "><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.37 1.43c0 1.14-.46 2.2-1.2 3-.8.86-2.1 1.52-3.16 1.44-.13-1.1.42-2.27 1.15-3.04.81-.86 2.2-1.5 3.21-1.4zM20.5 17.2c-.55 1.27-.82 1.84-1.53 2.96-.99 1.57-2.39 3.52-4.12 3.53-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1-4.07.99-1.73-.02-3.05-1.78-4.04-3.35C-.06 15.94-.35 10.83 1.47 8.08 2.76 6.12 4.8 4.97 6.71 4.97c1.95 0 3.18 1.07 4.79 1.07 1.56 0 2.51-1.07 4.77-1.07 1.7 0 3.5.93 4.79 2.53-4.21 2.31-3.53 8.32-.56 9.7z"/></svg><span><small>Download on the</small>App Store</span></a>
+<a href="#" class="store-btn "><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.5 2.5-11.7 6.7 9.2-9.2zm3.9-3.1 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.8-2.8 2.8-2.3zM6 1.4l11.7 6.7-2.5 2.5L6 1.4z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+      <div class="hero__links"><a href="#how" class="btn btn--ghost-light">How it works</a><a href="business.html" class="btn btn--ghost-light">For companies →</a></div>
+      <ul class="hero__chips"><li>✓ All 7 emirates</li><li>✓ Price upfront</li><li>✓ Live tracking</li></ul>
+    </div>
+    <div class="hero__visual">
+      <svg class="route" viewBox="0 0 520 560" aria-hidden="true">
+  <path id="routePath" d="M60 500 C 120 380, 40 300, 170 250 S 330 230, 300 140 S 420 40, 470 60" />
+  <circle cx="60" cy="500" r="9" class="route__a"/><circle cx="470" cy="60" r="9" class="route__b"/>
+  <g class="route__bike"><circle r="16"/><text y="6" text-anchor="middle">🛵</text>
+    <animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#routePath"/></animateMotion></g>
+</svg>
+      <div class="phone phone--back"><img src="assets/customer-map.jpg" alt=""></div>
+      <div class="phone phone--front"><img src="assets/customer-order.jpg" alt=""></div>
+      <div class="float-card float-card--offers">
+        <p class="float-card__title">Captain offers</p>
+        <div class="offer"><span class="avatar">A</span><div><b>Ahmed</b><small>★ 4.9 · Bike · 6 min</small></div><span class="offer__price">18 AED</span></div>
+        <div class="offer is-picked"><span class="avatar">K</span><div><b>Khalid</b><small>★ 4.8 · Bike · 4 min</small></div><span class="offer__price">20 AED</span></div>
+        <div class="offer"><span class="avatar">R</span><div><b>Rami</b><small>★ 4.7 · Car · 9 min</small></div><span class="offer__price">25 AED</span></div>
+      </div>
+      <div class="float-card float-card--live"><span class="dot-live"></span> Captain is on the way</div>
+    </div>
+  </div>
+  <div class="hero__scroll"><span></span></div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Documents</span><span>Flowers</span><span>Pharmacy</span><span>Gifts</span><span>Food</span><span>Electronics</span><span>Furniture</span><span>Roadside assistance</span><span>Car wash</span><span>Water</span><span>Documents</span><span>Flowers</span><span>Pharmacy</span><span>Gifts</span><span>Food</span><span>Electronics</span><span>Furniture</span><span>Roadside assistance</span><span>Car wash</span><span>Water</span></div></div>
+
+<section class="section" id="features">
+  <div class="container split">
+    <div class="reveal-side">
+      <span class="eyebrow">Why Snova</span>
+      <h2>Delivery you stay in control of</h2>
+      <p class="lead">With most delivery apps you wait for whoever the system assigns you. With Snova, you set up the order and you choose who delivers it. You see the price, the captain's rating and how far away they are before you agree to anything.</p>
+      <ul class="tag-list"><li>All 7 emirates</li><li>Same-day delivery</li><li>Verified captains</li></ul>
+    </div>
+    <div class="flow-card reveal-side">
+      <h3>Set up → Choose → Pay → Track</h3>
+      <p>Manage the whole delivery from your phone, with live tracking and the price agreed before you book.</p>
+      <ol class="flow-steps"><li><span>01</span>Set up</li><li><span>02</span>Choose</li><li><span>03</span>Pay</li><li><span>04</span>Track</li></ol>
+    </div>
+  </div>
+  <div class="container"><div class="features features--top"><article class="feature"><div class="feature__icon feature__icon--emoji">👤</div><h3>You choose the captain</h3><p>No random assignment. See the captains ready for your order and pick one.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">📍</div><h3>Live tracking</h3><p>Follow the captain on the map from pickup to drop-off.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">🖼️</div><h3>Photos of your parcel</h3><p>Attach photos so the captain knows what they are carrying.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">🌐</div><h3>In your language</h3><p>The app speaks Arabic and English.</p></article></div></div>
+</section>
+
+<section class="section section--tint" id="how"><div class="container">
+  <div class="section-head"><span class="eyebrow">Four steps</span><h2>How it works</h2><p>From your door to theirs. No depots, no waiting for a driver to be assigned.</p></div>
+  <div class="steps"><article class="step"><span class="step__num">01</span><div class="step__icon">📝</div><h3>Set up your order</h3><p>Add the pickup and drop-off, the recipient, the parcel and the vehicle.</p></article><article class="step"><span class="step__num">02</span><div class="step__icon">📨</div><h3>Get captain offers</h3><p>Nearby captains ready to take it send their offers in seconds.</p></article><article class="step"><span class="step__num">03</span><div class="step__icon">✅</div><h3>Choose and pay</h3><p>Compare price, rating and distance, pick your captain and pay.</p></article><article class="step"><span class="step__num">04</span><div class="step__icon">📍</div><h3>Track it to the door</h3><p>Follow the captain live and share tracking with the recipient.</p></article></div>
+</div></section>
+
+<section class="section section--dark" id="services"><div class="container">
+  <div class="section-head section-head--light"><span class="eyebrow eyebrow--light">Flexible by design</span><h2>Everything from one app</h2><p>From a small envelope to a car that needs towing.</p></div>
+  <div class="vehicles vehicles--4"><a class="vehicle" href="send-documents.html"><div class="vehicle__icon">🛵</div><h3>Bike</h3><p>Fast same-day courier for documents, food and small parcels.</p></a><a class="vehicle" href="send-electronics.html"><div class="vehicle__icon">🚗</div><h3>Car</h3><p>For bigger bags, boxes and fragile items.</p></a><a class="vehicle" href="send-groceries.html"><div class="vehicle__icon">🚐</div><h3>Van</h3><p>Many boxes, stock deliveries and small moves.</p></a><a class="vehicle" href="send-furniture.html"><div class="vehicle__icon">🚚</div><h3>Truck</h3><p>Furniture, appliances and large loads.</p></a><a class="vehicle" href="send-roadside-assistance.html"><div class="vehicle__icon">🛻</div><h3>Roadside assistance</h3><p>Tow trucks for breakdowns and vehicle transport.</p></a><a class="vehicle" href="send-car-wash.html"><div class="vehicle__icon">🧽</div><h3>Car wash</h3><p>A mobile car wash that comes to you.</p></a><a class="vehicle" href="send-water-delivery.html"><div class="vehicle__icon">💧</div><h3>Water delivery</h3><p>Drinking water to your home or office.</p></a><a class="vehicle" href="deliver-dubai.html"><div class="vehicle__icon">🗺️</div><h3>Between emirates</h3><p>Send from one emirate to another.</p></a></div>
+  <div class="service-types">
+    <a href="delivery-urgent.html" class="service-type"><span class="service-type__badge">⚡ Urgent</span><h4>Top priority</h4><p>For anything that cannot wait.</p></a>
+    <a href="delivery-normal.html" class="service-type"><span class="service-type__badge">🕐 Normal</span><h4>15% off</h4><p>Same-day delivery at a lower price.</p></a>
+    <a href="delivery-24h.html" class="service-type"><span class="service-type__badge">📦 Within 24h</span><h4>From 10 AED</h4><p>Our most affordable option.</p></a>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="section-head"><span class="eyebrow">What can you send?</span><h2>From documents to gifts</h2></div>
+  <div class="send-grid"><a class="send-card" href="send-documents.html"><span>📄</span><h3>Documents</h3><p>Contracts, passports, certificates and signed papers delivered the…</p></a><a class="send-card" href="send-flowers.html"><span>💐</span><h3>Flowers</h3><p>Fresh bouquets delivered with care. The captain sees a photo of the…</p></a><a class="send-card" href="send-pharmacy.html"><span>💊</span><h3>Pharmacy</h3><p>Medicine and health products from the pharmacy to your door, so you…</p></a><a class="send-card" href="send-gifts.html"><span>🎁</span><h3>Gifts</h3><p>Birthday presents and surprises sent straight to the people you love,…</p></a><a class="send-card" href="send-food.html"><span>🍱</span><h3>Food</h3><p>Home-cooked meals, takeaway and catering delivered warm by a captain…</p></a><a class="send-card" href="send-electronics.html"><span>💻</span><h3>Electronics</h3><p>Phones, laptops and devices carried safely across town by verified,…</p></a><a class="send-card" href="send-clothes.html"><span>👕</span><h3>Clothes</h3><p>Online orders, returns and tailoring moved between shops and homes…</p></a><a class="send-card" href="send-groceries.html"><span>🛒</span><h3>Groceries</h3><p>Your shopping from the supermarket or the local shop, delivered to…</p></a></div>
+  <p class="note"><a href="send-documents.html">See everything you can send →</a></p>
+</div></section>
+
+<section class="section section--tint" id="companies"><div class="container split split--reverse">
+  <div class="dash-preview reveal-side">
+    <div class="dash-preview__top"><span class="avatar avatar--sq">FL</span><div><b>Fast Line Delivery</b><small>🚚 Delivery · Bike</small></div><span class="badge-ok">★ 4.8</span></div>
+    <div class="dash-preview__row"><span class="avatar">A</span><b>Ahmed</b><span class="status status--online">Online</span><span class="status status--available">Available</span></div>
+    <div class="dash-preview__row"><span class="avatar">K</span><b>Khalid</b><span class="status status--online">Online</span><span class="status status--busy">Busy</span></div>
+    <div class="dash-preview__row"><span class="avatar">Y</span><b>Yousef</b><span class="status status--pending">Pending approval</span></div>
+    <div class="dash-preview__code"><small>Registration code</small><b>FAST-7K3Q9P</b></div>
+  </div>
+  <div class="reveal-side">
+    <span class="eyebrow">For companies</span>
+    <h2>Run a team? Bring it to Snova</h2>
+    <p class="lead">Delivery, roadside-assistance and car-wash companies get a dashboard to manage their employees. Your employees work from the captain app, and all the money goes to your company.</p>
+    <ul class="check-list">
+      <li>Generate a registration code for each employee</li>
+      <li>Approve their documents and vehicles yourself</li>
+      <li>See who is online, available or busy</li>
+      <li>All earnings, fees and withdrawals in the company wallet</li>
+    </ul>
+    <div class="page-hero__btns" style="margin-top:1.6rem"><a href="business.html" class="btn btn--primary btn--shine">Register your company</a><a href="employees.html" class="btn btn--outline">How employees join</a></div>
+  </div>
+</div></section>
+
+<section class="section" id="captains"><div class="container split">
+  <div class="reveal-side">
+    <span class="eyebrow">For captains</span>
+    <h2>Drive with us. Earn on your terms.</h2>
+    <p class="lead">See the orders that suit you and know what each one pays before you accept. Go online when you want and switch off when you are done.</p>
+    <div class="perks">
+      <div class="perk"><div class="perk__icon">🕒</div><div><h4>Your own schedule</h4><p>You decide when to go online.</p></div></div>
+      <div class="perk"><div class="perk__icon">💰</div><div><h4>Pay shown upfront</h4><p>Send offers only on orders you want.</p></div></div>
+      <div class="perk"><div class="perk__icon">🔗</div><div><h4>Your referral link</h4><p>Earn 15% of Snova's commission on every order of the people you invite.</p></div></div>
+    </div>
+    <a href="become-captain.html" class="btn btn--primary btn--shine">Become a captain →</a>
+  </div>
+  <div class="captain-visual reveal-side">
+    <div class="phone phone--single phone--float"><img src="assets/captain-app.jpg" alt=""></div>
+    <div class="float-card float-card--earn"><p class="float-card__title">Today's earnings</p><p class="float-card__big"><span data-count="245">245</span> <small>AED</small></p><small class="muted">12 orders</small></div>
+  </div>
+</div></section>
+
+<section class="section section--sm"><div class="container"><div class="banner banner--referral">
+  <div><span class="eyebrow eyebrow--light">Permanent referral link</span><h3>Invite once. Earn on every order, forever.</h3><p>Every customer and independent captain has a link. When someone joins with it, you get 15% of Snova's commission on every order they complete, with no time limit.</p></div>
+  <div class="banner__pct"><b><span data-count="15">15</span>%</b><a href="referral.html" class="btn btn--white">How it works →</a></div>
+</div></div></section>
+
+<section class="section section--dark" id="uae"><div class="container">
+  <div class="section-head section-head--light section-head--start"><span class="eyebrow eyebrow--light">Across all seven emirates</span><h2>Delivering across the UAE</h2><p>Send within your city or between emirates.</p></div>
+  <ul class="emirates"><li><a href="deliver-dubai.html">Dubai</a></li><li><a href="deliver-abu-dhabi.html">Abu Dhabi</a></li><li><a href="deliver-sharjah.html">Sharjah</a></li><li><a href="deliver-ajman.html">Ajman</a></li><li><a href="deliver-ras-al-khaimah.html">Ras Al Khaimah</a></li><li><a href="deliver-fujairah.html">Fujairah</a></li><li><a href="deliver-umm-al-quwain.html">Umm Al Quwain</a></li><li><a href="deliver-al-ain.html">Al Ain</a></li></ul>
+  <div class="stats"><div><b data-count="7">7</b><span>Emirates covered</span></div><div><b data-count="8">8</b><span>Services</span></div><div><b data-count="3">3</b><span>Delivery speeds</span></div><div><b>24/7</b><span>Ordering</span></div></div>
+</div></section>
+<section class="section section--tint"><div class="container faq-wrap">
+  <div><span class="eyebrow">FAQ</span><h2>Questions people ask</h2><p class="lead">Still not sure? Our team answers every message.</p>
+  <a href="contact.html" class="help-card"><span class="help-card__icon">💬</span><span><b>Still have a question?</b><br><small>Write to us and our team will reply.</small></span></a></div>
+  <div class="faq"><details open><summary>How is Snova different from other delivery apps?</summary><p>You choose your captain. You see the captains ready to take your order with their price, rating and distance, and pick the one you want.</p></details><details><summary>When do I pay?</summary><p>When you choose your captain. Nothing is charged when you create the order.</p></details><details><summary>How much does a delivery cost?</summary><p>The app shows an estimated fare based on distance, vehicle and speed. Normal is 15% cheaper than Urgent, and Within 24h starts from 10 AED.</p></details><details><summary>Can my company join Snova?</summary><p>Yes. Delivery, roadside-assistance and car-wash companies can register and manage their employees from a dashboard.</p></details></div></div></section>
+<section class="cta"><div class="cta__rings"><span></span><span></span><span></span></div><div class="container cta__inner"><img src="assets/logo.png" alt="" class="cta__logo"><h2>Ready for your first delivery?</h2><p>Set up your order and pick the captain who suits you.</p><div class="cta__btns"><a href="apps.html" class="btn btn--white btn--shine">Download the app</a><a href="index.html#how" class="btn btn--ghost-light">See how it works</a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="footer__wave"></div>
+  <div class="container footer__grid footer__grid--5">
+    <div class="footer__brand">
+      <a href="index.html" class="logo logo--light" aria-label="Snova"><img src="assets/logo.png" alt="Snova" class="logo__img" width="46" height="46"><span class="logo__text">Snova</span></a>
+      <p>On-demand delivery across the UAE where you pick your own captain, see the price upfront and follow every step live.</p>
+      <a href="mailto:support@snova.ae" class="footer__mail">support@snova.ae</a>
+      <div class="socials"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="TikTok">TT</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">X</a></div>
+    </div>
+    <div><h4>Company</h4><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="apps.html">Apps</a></div>
+    <div><h4>Send</h4><a href="delivery-urgent.html">Urgent Delivery</a><a href="delivery-normal.html">Normal Delivery</a><a href="delivery-24h.html">Within 24h</a><a href="send-roadside-assistance.html">Roadside assistance</a><a href="send-car-wash.html">Car wash</a></div>
+    <div><h4>Platform</h4><a href="business.html">Snova for Companies</a><a href="employees.html">Company employees</a><a href="fleet-dashboard.html">Company dashboard</a><a href="become-captain.html">Become a Captain</a><a href="referral.html">Referral link</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-account.html">Delete my account</a></div>
+  </div>
+  <div class="container footer__cities"><b>We deliver in:</b><a href="deliver-dubai.html">Dubai</a><a href="deliver-abu-dhabi.html">Abu Dhabi</a><a href="deliver-sharjah.html">Sharjah</a><a href="deliver-ajman.html">Ajman</a><a href="deliver-ras-al-khaimah.html">Ras Al Khaimah</a><a href="deliver-fujairah.html">Fujairah</a><a href="deliver-umm-al-quwain.html">Umm Al Quwain</a><a href="deliver-al-ain.html">Al Ain</a></div>
+  <div class="container footer__bottom">
+    <p>© <span id="year">2026</span> Snova. All rights reserved.</p>
+    <div class="store-row"><a href="#" class="store-btn store-btn--sm"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.37 1.43c0 1.14-.46 2.2-1.2 3-.8.86-2.1 1.52-3.16 1.44-.13-1.1.42-2.27 1.15-3.04.81-.86 2.2-1.5 3.21-1.4zM20.5 17.2c-.55 1.27-.82 1.84-1.53 2.96-.99 1.57-2.39 3.52-4.12 3.53-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1-4.07.99-1.73-.02-3.05-1.78-4.04-3.35C-.06 15.94-.35 10.83 1.47 8.08 2.76 6.12 4.8 4.97 6.71 4.97c1.95 0 3.18 1.07 4.79 1.07 1.56 0 2.51-1.07 4.77-1.07 1.7 0 3.5.93 4.79 2.53-4.21 2.31-3.53 8.32-.56 9.7z"/></svg><span><small>Download on the</small>App Store</span></a>
+<a href="#" class="store-btn store-btn--sm"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.5 2.5-11.7 6.7 9.2-9.2zm3.9-3.1 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.8-2.8 2.8-2.3zM6 1.4l11.7 6.7-2.5 2.5L6 1.4z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+  </div>
+</footer>
+<a href="#top" class="to-top" id="toTop" aria-label="Top">↑</a>
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+// ===== Snova – shared site script =====
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  const header = document.getElementById('header');
+
+  // ---------- loader (home only, once per session) ----------
+  const loader = document.getElementById('loader');
+  if (loader) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('snova_seen') === '1'; sessionStorage.setItem('snova_seen', '1'); } catch (e) {}
+    if (seen || reduce) loader.remove();
+    else window.addEventListener('load', () => setTimeout(() => { loader.classList.add('is-done'); setTimeout(() => loader.remove(), 700); }, 650));
+  }
+  document.documentElement.classList.add('js');
+  requestAnimationFrame(() => document.body.classList.add('is-loaded'));
+
+  // ---------- mobile menu ----------
+  burger && burger.addEventListener('click', () => {
+    nav.classList.toggle('is-open'); burger.classList.toggle('is-open'); document.body.classList.toggle('menu-open');
+  });
+
+  // ---------- dropdowns ----------
+  const dds = document.querySelectorAll('.dd');
+  dds.forEach(dd => {
+    const btn = dd.querySelector('.dd__btn');
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !dd.classList.contains('is-open');
+      dds.forEach(o => { o.classList.remove('is-open'); o.querySelector('.dd__btn').setAttribute('aria-expanded', 'false'); });
+      if (open) { dd.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) dds.forEach(o => o.classList.remove('is-open')); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') dds.forEach(o => o.classList.remove('is-open')); });
+
+  // ---------- scroll: header, progress bar, back-to-top ----------
+  const progress = document.getElementById('progress');
+  const toTop = document.getElementById('toTop');
+  const onScroll = () => {
+    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    header && header.classList.toggle('is-scrolled', y > 10);
+    progress && (progress.style.transform = `scaleX(${h > 0 ? y / h : 0})`);
+    toTop && toTop.classList.toggle('is-shown', y > 700);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---------- reveal on scroll with stagger ----------
+  const targets = document.querySelectorAll('.feature,.step,.vehicle,.send-card,.app-card,.perk,.service-type,.option-card,.banner,.tip,.value,.kpi,.veh-row,.check-list li,.area-list li,.chip-links a,.reveal-side,.section-head,.faq details,.stats > div,.emirates li,.price-card,.veh-card,.hero-stats > div');
+  if ('IntersectionObserver' in window && !reduce) {
+    const groups = new Map();
+    targets.forEach(el => {
+      el.classList.add('reveal');
+      const p = el.parentElement; const i = groups.get(p) || 0; groups.set(p, i + 1);
+      el.style.setProperty('--d', Math.min(i, 8) * 80 + 'ms');
+    });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+  }
+
+  // ---------- counters ----------
+  const counters = document.querySelectorAll('[data-count]');
+  const run = el => {
+    const end = +el.dataset.count, dur = 1400, t0 = performance.now();
+    const step = t => { const p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if ('IntersectionObserver' in window && !reduce) {
+    counters.forEach(c => (c.textContent = '0'));
+    const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), { threshold: .5 });
+    counters.forEach(c => co.observe(c));
+  } else counters.forEach(c => (c.textContent = c.dataset.count));
+
+  // ---------- subtle tilt on phones (desktop) ----------
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.hero__visual,.page-hero__phone,.captain-visual').forEach(box => {
+      box.addEventListener('mousemove', e => {
+        const r = box.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        box.style.setProperty('--rx', (-y * 6) + 'deg'); box.style.setProperty('--ry', (x * 8) + 'deg');
+      });
+      box.addEventListener('mouseleave', () => { box.style.setProperty('--rx', '0deg'); box.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // ---------- typing effect for codes ----------
+  document.querySelectorAll('[data-typing]').forEach(el => {
+    if (reduce) return;
+    const full = el.dataset.typing, chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let n = 0;
+    const tick = () => {
+      el.textContent = full.slice(0, n) + [...Array(full.length - n)].map(() => chars[Math.floor(Math.random() * chars.length)]).join('');
+      if (n++ < full.length) setTimeout(tick, 120); else setTimeout(() => { n = 0; tick(); }, 3500);
+    };
+    tick();
+  });
+
+  // ---------- copy buttons ----------
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    try { navigator.clipboard.writeText(b.dataset.copy); } catch (e) {}
+    const o = b.textContent; b.textContent = '✓'; setTimeout(() => (b.textContent = o), 1300);
+  }));
+
+  // ---------- year ----------
+  const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+
+  // ---------- simple forms ----------
+  document.querySelectorAll('[data-demo-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.classList.add('is-sent'); }));
+
+  // ---------- multi-step form ----------
+  document.querySelectorAll('[data-stepper]').forEach(form => {
+    const steps = [...form.querySelectorAll('.stepper__step')];
+    const navs = [...form.querySelectorAll('.stepper__nav li')];
+    const prev = form.querySelector('[data-prev]'), next = form.querySelector('[data-next]'), submit = form.querySelector('[data-submit]');
+    let i = 0;
+    const show = () => {
+      steps.forEach((s, n) => s.classList.toggle('is-active', n === i));
+      navs.forEach((s, n) => { s.classList.toggle('is-active', n === i); s.classList.toggle('is-done', n < i); });
+      prev.style.visibility = i ? 'visible' : 'hidden';
+      next.style.display = i < steps.length - 1 ? '' : 'none';
+      submit.style.display = i === steps.length - 1 ? '' : 'none';
+    };
+    const valid = () => {
+      for (const el of steps[i].querySelectorAll('input,select,textarea')) if (!el.checkValidity()) { el.reportValidity(); return false; }
+      return true;
+    };
+    next.addEventListener('click', () => { if (valid()) { i++; show(); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    prev.addEventListener('click', () => { i--; show(); });
+    form.addEventListener('submit', e => { e.preventDefault(); if (valid()) form.classList.add('is-sent'); });
+    // vehicle type only for delivery companies
+    const row = form.querySelector('[data-vehicle-row] label');
+    form.querySelectorAll('input[name=service]').forEach(r => r.addEventListener('change', () => {
+      if (row) row.style.display = form.querySelector('input[name=service]:checked').value === '0' ? '' : 'none';
+    }));
+    show();
+  });
+})();
