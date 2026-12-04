@@ -84,6 +84,76 @@
     });
   }
 
+
+  // ---------- 3D tilt on stages ----------
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--rx', (-y * 10) + 'deg'); el.style.setProperty('--ry', (x * 12) + 'deg');
+      });
+      el.addEventListener('mouseleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // ---------- services explorer (auto-rotates, pauses on hover) ----------
+  document.querySelectorAll('[data-explorer]').forEach(ex => {
+    const tabs = [...ex.querySelectorAll('.xp-tab')];
+    const parts = sel => [...ex.querySelectorAll(sel)];
+    const TIME = 6000; let i = 0, timer = null, paused = false;
+    ex.style.setProperty('--xp-time', TIME + 'ms');
+    const show = n => {
+      i = (n + tabs.length) % tabs.length;
+      [tabs, parts('.stage__img'), parts('.stage__badge'), parts('.xp-panel')].forEach(list =>
+        list.forEach(el => el.classList.toggle('is-active', +el.dataset.i === i)));
+      tabs.forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+      // restart the progress bar
+      const bar = tabs[i].querySelector('.xp-tab__bar'); bar.style.animation = 'none'; bar.offsetWidth; bar.style.animation = '';
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (!paused && !reduce) timer = setTimeout(() => show(i + 1), TIME); };
+    tabs.forEach(t => t.addEventListener('click', () => show(+t.dataset.i)));
+    ex.addEventListener('keydown', e => {
+      if (!e.target.classList.contains('xp-tab')) return;
+      const rtl = document.dir === 'rtl';
+      if (e.key === 'ArrowRight') { show(i + (rtl ? -1 : 1)); tabs[i].focus(); }
+      if (e.key === 'ArrowLeft') { show(i + (rtl ? 1 : -1)); tabs[i].focus(); }
+    });
+    ex.addEventListener('mouseenter', () => { paused = true; ex.classList.add('is-paused'); clearTimeout(timer); });
+    ex.addEventListener('mouseleave', () => { paused = false; ex.classList.remove('is-paused'); schedule(); });
+    // start only when visible
+    if ('IntersectionObserver' in window) {
+      const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) schedule(); else clearTimeout(timer); }), { threshold: .3 });
+      o.observe(ex);
+    } else schedule();
+  });
+
+  // ---------- audience tabs ----------
+  document.querySelectorAll('[data-aud]').forEach(box => {
+    const tabs = [...box.querySelectorAll('.aud-tab')], panels = [...box.querySelectorAll('.aud-panel')];
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.toggle('is-active', x === t));
+      panels.forEach(p => p.classList.toggle('is-active', p.dataset.i === t.dataset.i));
+    }));
+  });
+
+  // ---------- promo video with chapters ----------
+  document.querySelectorAll('[data-video]').forEach(card => {
+    const v = card.querySelector('video'), play = card.querySelector('.vcard__play'), bar = card.querySelector('.vcard__progress i');
+    const chaps = [...card.querySelectorAll('.vchap')];
+    const start = () => { v.controls = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    play.addEventListener('click', start);
+    v.addEventListener('play', () => card.classList.add('is-playing'));
+    v.addEventListener('ended', () => { card.classList.remove('is-playing'); v.controls = false; });
+    v.addEventListener('timeupdate', () => {
+      if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%';
+      let k = 0; chaps.forEach((c, n) => { if (v.currentTime >= +c.dataset.t) k = n; });
+      chaps.forEach((c, n) => c.classList.toggle('is-active', n === k));
+    });
+    chaps.forEach(c => c.addEventListener('click', () => { v.currentTime = +c.dataset.t; start(); }));
+  });
+
   // ---------- typing effect for codes ----------
   document.querySelectorAll('[data-typing]').forEach(el => {
     if (reduce) return;
