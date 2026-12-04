@@ -995,3 +995,24 @@ html,body{overflow-x:clip}
   .hstats b{font-size:1.9rem}
   .trycta__img{max-width:320px;margin:auto;width:100%}
 }
+
+/* ---------- v6: 3D image + phone screenshot together ---------- */
+.combo{position:relative;width:100%;max-width:540px;justify-self:end;padding-bottom:30px}
+[dir=rtl] .combo{justify-self:start}
+.combo .stage--combo{width:82%;min-height:430px}
+.stage--combo .stage__img{max-width:88%;max-height:330px;margin-top:30px}
+.phone.phone--combo{position:absolute;width:190px;bottom:0;inset-inline-end:0;z-index:5;animation:floatC 6s ease-in-out infinite;box-shadow:0 30px 60px -20px rgba(6,20,50,.55),inset 0 0 0 2px #26355a}
+.combo--hero .stage--hero{width:84%}
+.combo--hero .phone--combo{width:200px}
+.section--flush{padding-top:0}
+.page-hero + .section--flush{margin-top:-30px;position:relative;z-index:2}
+@media (max-width:1080px){
+  .combo{justify-self:stretch;max-width:none}
+  .combo .stage--combo,.combo--hero .stage--hero{width:78%}
+  .phone.phone--combo{width:160px}
+}
+@media (max-width:600px){
+  .combo .stage--combo,.combo--hero .stage--hero{width:80%;min-height:340px}
+  .phone.phone--combo{width:128px;border-radius:26px;padding:6px}
+  .phone.phone--combo img{border-radius:21px}
+}
