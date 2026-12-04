@@ -154,6 +154,34 @@
     chaps.forEach(c => c.addEventListener('click', () => { v.currentTime = +c.dataset.t; start(); }));
   });
 
+
+  // ---------- video language switch ----------
+  document.querySelectorAll('[data-video]').forEach(card => {
+    const sec = card.closest('section'); if (!sec) return;
+    const v = card.querySelector('video');
+    sec.querySelectorAll('.vlang button').forEach(b => b.addEventListener('click', () => {
+      const L = b.dataset.lang; if (b.classList.contains('is-active')) return;
+      sec.querySelectorAll('.vlang button').forEach(x => x.classList.toggle('is-active', x === b));
+      const playing = !v.paused; card.classList.add('is-switching');
+      v.pause(); v.querySelector('source').src = card.dataset['src' + L[0].toUpperCase() + L.slice(1)];
+      v.poster = card.dataset['poster' + L[0].toUpperCase() + L.slice(1)];
+      card.querySelector('[data-vlen]').textContent = card.dataset['len' + L[0].toUpperCase() + L.slice(1)];
+      card.querySelector('[data-vlabel]').textContent = L === 'ar' ? 'العربية' : 'English';
+      v.load(); card.querySelector('.vcard__progress i').style.width = '0';
+      v.addEventListener('loadeddata', () => { card.classList.remove('is-switching'); if (playing) v.play().catch(() => {}); }, { once: true });
+      setTimeout(() => card.classList.remove('is-switching'), 1500);
+    }));
+  });
+
+  // ---------- FAQ category filter ----------
+  document.querySelectorAll('[data-ffilter]').forEach(box => {
+    const chips = box.querySelectorAll('.fchip'), items = box.querySelectorAll('details');
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => x.classList.toggle('is-active', x === c));
+      items.forEach(d => d.classList.toggle('is-hidden', c.dataset.cat !== 'all' && d.dataset.cat !== c.dataset.cat));
+    }));
+  });
+
   // ---------- typing effect for codes ----------
   document.querySelectorAll('[data-typing]').forEach(el => {
     if (reduce) return;

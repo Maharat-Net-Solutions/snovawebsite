@@ -44,23 +44,67 @@
   </div>
 </header>
 <main id="top">
-<section class="page-hero">
+<section class="page-hero page-hero--about">
   <div class="blob blob--1"></div><div class="blob blob--2"></div>
   <div class="container page-hero__grid page-hero__grid--side">
     <div class="anim-stagger">
       <nav class="crumbs"><a href="index.html">Home</a><span>/</span><b>About</b></nav>
-      <span class="eyebrow">About Snova</span>
-      <h1>Delivery where <span class="grad-text">you</span> stay in control</h1>
-      <p class="page-hero__lead">Snova is a UAE delivery app built on a simple idea: the person sending should choose who delivers.</p>
-      <div class="page-hero__btns"><a href="apps.html" class="btn btn--primary btn--shine">Download the app</a><a href="index.html#how" class="btn btn--outline">How it works</a></div>
+      <span class="pill">Snova UAE platform</span>
+      <h1>A smart Emirati delivery platform <span class="grad-text">built around people</span></h1>
+      <p class="page-hero__lead">Snova connects individuals and businesses with verified captains and companies across all seven emirates. Parcels and documents, mobile car wash at your door, refrigerated transport, cargo vans and tow recovery, with the price shown upfront, protected payment and real-time tracking.</p>
+      <div class="page-hero__btns"><a href="apps.html" class="btn btn--primary btn--shine">Start for free →</a><a href="#explore" class="btn btn--outline">Explore 3D services</a></div>
     </div>
-    <div class="stage stage--side" data-tilt>
-      <span class="stage__chip">✦ Interactive 3D View</span>
-      <div class="stage__glow"></div>
-      <img src="assets/3d/handover.webp" alt="" class="stage__img is-active" loading="eager">
+    <div class="stage stage--side stage--hero" data-tilt><div class="stage__glow"></div><img src="assets/3d/captain.webp" alt="" class="stage__img is-active"><span class="hchip hchip--1">🛡️ 100% protected pay</span>
+      <span class="hchip hchip--2"><span class="dot-live"></span> Live tracking</span>
+      <span class="hchip hchip--3">✦ 8 services in one</span></div>
+  </div>
+  <div class="container">
+    <div class="hstats">
+      <div><b data-count="7">7</b><span>Emirates covered</span></div>
+      <div><b data-count="8">8</b><span>Integrated services</span></div>
+      <div><b><span data-count="100">100</span>%</b><span>Protected payment</span></div>
+      <div><b>24/7</b><span>Smart & human support</span></div>
     </div>
   </div>
-</section><section class="section"><div class="container">
+</section><section class="section section--video" id="film"><div class="container">
+  <div class="section-head"><span class="eyebrow">3D promotional film</span><h2>Experience Snova in 30 seconds</h2><p>A short 3D film of live tracked delivery, the services in one app, and protected hand-over.</p><div class="vlang" role="group"><span>🔊 Plays in the site language</span><button type="button" data-lang="ar" class="">العربية</button><button type="button" data-lang="en" class="is-active">English</button></div></div>
+  <div class="vcard" data-video data-src-en="assets/video/snova-promo.mp4" data-poster-en="assets/video/poster.jpg" data-len-en="0:29" data-src-ar="assets/video/snova-promo-ar.mp4" data-poster-ar="assets/video/poster-ar.jpg" data-len-ar="0:31">
+    <div class="vcard__bar"><span>🎬 Official 3D film · HD</span><span class="vcard__len"><b data-vlabel>English</b> · <span data-vlen>0:29</span></span></div>
+    <div class="vcard__frame">
+      <video preload="metadata" playsinline poster="assets/video/poster.jpg"><source src="assets/video/snova-promo.mp4" type="video/mp4"></video>
+      <button class="vcard__play" aria-label="Play"><span>▶</span></button>
+      <div class="vcard__progress"><i></i></div>
+    </div>
+    <div class="vcard__chapters"><button class="vchap is-active" data-t="0"><b>Live map delivery</b><span>0:00</span><i></i></button><button class="vchap" data-t="11"><b>Integrated services</b><span>0:11</span><i></i></button><button class="vchap" data-t="20"><b>Protected hand-over</b><span>0:20</span><i></i></button></div>
+  </div>
+</div></section><section class="section section--tint" id="explore"><div class="container">
+  <div class="section-head"><span class="eyebrow">Interactive 3D services</span><h2>Choose the right vehicle and service for every job</h2><p>Move your pointer over the stage to look around, and pick a service below.</p></div>
+  <div class="explorer" data-explorer>
+    <div class="explorer__main">
+      <div class="stage" data-tilt><span class="stage__chip">✦ Interactive 3D View</span><span class="stage__badge is-active" data-i="0">Most Popular</span><span class="stage__badge" data-i="1">At Your Door</span><span class="stage__badge" data-i="2">Heavy Loads</span><span class="stage__badge" data-i="3">Cold Chain</span><span class="stage__badge" data-i="4">Rapid Rescue</span><span class="stage__badge" data-i="5">For Businesses</span><div class="stage__glow"></div><div class="stage__imgs"><img src="assets/3d/parcel.webp" alt="Parcel & Document Delivery" class="stage__img is-active" data-i="0" loading="lazy"><img src="assets/3d/carwash-van.webp" alt="Mobile Car Wash at Your Door" class="stage__img" data-i="1" loading="lazy"><img src="assets/3d/cargo-van.webp" alt="Cargo Vans & Large Loads" class="stage__img" data-i="2" loading="lazy"><img src="assets/3d/refrigerated.webp" alt="Temperature-Controlled Transport" class="stage__img" data-i="3" loading="lazy"><img src="assets/3d/tow-truck.webp" alt="Roadside Help & Flatbed Recovery" class="stage__img" data-i="4" loading="lazy"><img src="assets/3d/fleet.webp" alt="Dedicated Company Dashboard" class="stage__img" data-i="5" loading="lazy"></div></div>
+      <div class="explorer__info"><div class="xp-panel is-active" data-i="0">
+        <span class="pill">Parcel Delivery</span><h3>Parcel & Document Delivery</h3><p class="xp-panel__sub">Fast, photo-verified, and priced upfront</p><p>Send documents, gifts or store orders point-to-point by bike or car, with pickup and drop-off proof photos and live map tracking.</p>
+        <ul class="xp-pills"><li>Bikes up to 40 km</li><li>Cars unlimited distance</li><li>Pickup & delivery proof photos</li><li>Real road ETA on the map</li></ul>
+        <a href="send-documents.html" class="btn btn--primary btn--shine">Order this service now →</a></div><div class="xp-panel" data-i="1">
+        <span class="pill">Mobile Car Wash</span><h3>Mobile Car Wash at Your Door</h3><p class="xp-panel__sub">Clear packages for every vehicle size at your location</p><p>Pick your vehicle type and wash package (sedan, SUV, van, bike or caravan) and drop your pin. Equipped teams come straight to your home or work.</p>
+        <ul class="xp-pills"><li>Transparent packages</li><li>Home or office service</li><li>Direct chat with the captain</li><li>Estimated finish time</li></ul>
+        <a href="send-car-wash.html" class="btn btn--primary btn--shine">Order this service now →</a></div><div class="xp-panel" data-i="2">
+        <span class="pill">Vans & Cargo</span><h3>Cargo Vans & Large Loads</h3><p class="xp-panel__sub">Built for furniture, retail stock and bulky boxes</p><p>Multiple van sizes ready for heavy items and business deliveries between emirates, with clear pricing before you confirm.</p>
+        <ul class="xp-pills"><li>Small & large van sizes</li><li>Ideal for retail & furniture</li><li>All 7 emirates</li><li>Printable PDF invoices</li></ul>
+        <a href="send-furniture.html" class="btn btn--primary btn--shine">Order this service now →</a></div><div class="xp-panel" data-i="3">
+        <span class="pill">Refrigerated</span><h3>Temperature-Controlled Transport</h3><p class="xp-panel__sub">Safe cold-chain delivery for food, flowers & goods</p><p>Dedicated refrigerated vans that keep meals, sweets, flowers and heat-sensitive items fresh from pickup to hand-over.</p>
+        <ul class="xp-pills"><li>Steady cooling on the route</li><li>Great for restaurants & shops</li><li>Live route visibility</li><li>Protected checkout</li></ul>
+        <a href="send-refrigerated.html" class="btn btn--primary btn--shine">Order this service now →</a></div><div class="xp-panel" data-i="4">
+        <span class="pill">Tow & Roadside</span><h3>Roadside Help & Flatbed Recovery</h3><p class="xp-panel__sub">Rapid breakdown support and safe vehicle towing</p><p>Dead battery, flat tyre, fuel or full recovery: share your GPS pin and follow your flatbed or roadside specialist live.</p>
+        <ul class="xp-pills"><li>Battery, tyres & fuel</li><li>Safe workshop towing</li><li>Exact GPS pin matching</li><li>Available around the clock</li></ul>
+        <a href="send-roadside-assistance.html" class="btn btn--primary btn--shine">Order this service now →</a></div><div class="xp-panel" data-i="5">
+        <span class="pill">Companies</span><h3>Dedicated Company Dashboard</h3><p class="xp-panel__sub">Manage employees, registration codes and payouts in one place</p><p>A dashboard for delivery, roadside and car-wash companies: generate a code for each employee, approve their documents and vehicles, and keep all earnings in the company wallet.</p>
+        <ul class="xp-pills"><li>Unique code per employee</li><li>Approve documents & vehicles</li><li>Company wallet & withdrawals</li><li>Live team status</li></ul>
+        <a href="business.html" class="btn btn--primary btn--shine">Order this service now →</a></div></div>
+    </div>
+    <div class="explorer__tabs" role="tablist"><button class="xp-tab is-active" data-i="0" role="tab" aria-selected="true"><span class="xp-tab__img"><img src="assets/3d/parcel.webp" alt="" loading="lazy"></span><b>Parcel Delivery</b><i class="xp-tab__bar"></i></button><button class="xp-tab" data-i="1" role="tab" aria-selected="false"><span class="xp-tab__img"><img src="assets/3d/carwash-van.webp" alt="" loading="lazy"></span><b>Mobile Car Wash</b><i class="xp-tab__bar"></i></button><button class="xp-tab" data-i="2" role="tab" aria-selected="false"><span class="xp-tab__img"><img src="assets/3d/cargo-van.webp" alt="" loading="lazy"></span><b>Vans & Cargo</b><i class="xp-tab__bar"></i></button><button class="xp-tab" data-i="3" role="tab" aria-selected="false"><span class="xp-tab__img"><img src="assets/3d/refrigerated.webp" alt="" loading="lazy"></span><b>Refrigerated</b><i class="xp-tab__bar"></i></button><button class="xp-tab" data-i="4" role="tab" aria-selected="false"><span class="xp-tab__img"><img src="assets/3d/tow-truck.webp" alt="" loading="lazy"></span><b>Tow & Roadside</b><i class="xp-tab__bar"></i></button><button class="xp-tab" data-i="5" role="tab" aria-selected="false"><span class="xp-tab__img"><img src="assets/3d/fleet.webp" alt="" loading="lazy"></span><b>Companies</b><i class="xp-tab__bar"></i></button></div>
+  </div>
+</div></section><section class="section"><div class="container">
   <div class="section-head"><span class="eyebrow">The story behind Snova</span><h2>Delivery that goes beyond moving boxes</h2><p>Real life never follows a fixed schedule. One day you need an urgent document delivered, the next a car wash at home or a flatbed recovery, so we brought them together in one clear platform.</p></div>
   <div class="story">
     <div class="stage stage--story" data-tilt><span class="stage__chip">✦ Snova 3D ecosystem</span><div class="stage__glow"></div><img src="assets/3d/ecosystem.webp" alt="" class="stage__img is-active" loading="lazy"><p class="stage__cap">Customers, verified captains and companies across all seven emirates.</p></div>
@@ -68,6 +112,10 @@
   </div>
   <h3 class="moments__title">Moments inside the Snova experience</h3>
   <div class="moments"><figure class="moment"><div class="moment__img"><img src="assets/3d/handover.webp" alt="" loading="lazy"></div><figcaption><b>Trusted doorstep hand-over</b><span>Every delivery ends with a photo and a clear status.</span></figcaption></figure><figure class="moment"><div class="moment__img"><img src="assets/3d/captain-wash.webp" alt="" loading="lazy"></div><figcaption><b>A spotless car where you park</b><span>Mobile wash teams come to your home or office.</span></figcaption></figure><figure class="moment"><div class="moment__img"><img src="assets/3d/fleet.webp" alt="" loading="lazy"></div><figcaption><b>Smart tools for companies</b><span>Codes, approvals and payouts in one dashboard.</span></figcaption></figure></div>
+</div></section><section class="section section--tint" id="how"><div class="container">
+  <div class="section-head"><span class="eyebrow">From request to hand-over</span><h2>How Snova works in 3 steps</h2><p>A fast interface in Arabic and English, designed to complete your booking in seconds.</p></div>
+  <div class="steps3"><article class="step3"><div class="step3__img"><img src="assets/3d/parcel.webp" alt="" loading="lazy"></div><h3>1. Set your request & see the price</h3><p>Choose the service, vehicle, pickup and drop-off points, and add a parcel photo. The inclusive price appears immediately.</p></article><article class="step3"><div class="step3__img"><img src="assets/3d/wallet.webp" alt="" loading="lazy"></div><h3>2. Pay safely</h3><p>Pick the captain you want. Your payment is protected and released only when the service is completed.</p></article><article class="step3"><div class="step3__img"><img src="assets/3d/handover.webp" alt="" loading="lazy"></div><h3>3. Track live & confirm delivery</h3><p>Follow the captain on the map with a real arrival time, receive your order and rate the experience.</p></article></div>
+  <div class="speeds"><h3>Three delivery speeds to match your schedule</h3><div class="speeds__grid"><a href="delivery-normal.html" class="speed"><span>🕐</span><div><b>Normal</b><small>15% cheaper, delivered the same day.</small></div></a><a href="delivery-24h.html" class="speed"><span>📦</span><div><b>Within 24h</b><small>From 10 AED, for things that can wait a day.</small></div></a><a href="delivery-urgent.html" class="speed"><span>⚡</span><div><b>Urgent</b><small>Top priority for documents and urgent parcels.</small></div></a></div></div>
 </div></section><section class="section" id="audiences"><div class="container">
   <div class="section-head"><span class="eyebrow">Built for everyone</span><h2>Customers, captains, companies & partners</h2><p>Switch tabs to see what Snova does for each of them.</p></div>
   <div class="aud" data-aud><div class="aud__tabs"><button class="aud-tab is-active" data-i="0">Customers</button><button class="aud-tab" data-i="1">Independent Captains</button><button class="aud-tab" data-i="2">Companies</button><button class="aud-tab" data-i="3">Referral Partners</button></div><div class="aud-panel is-active" data-i="0">
@@ -80,18 +128,31 @@
       <div class="aud-panel__card"><span class="pill">Referral Partners</span><h3>Share your link and earn on every order</h3><p>Your permanent referral link turns your network into rewards credited straight to your wallet.</p><ul class="check-list"><li>A personal link ready to share</li><li>15% of Snova's commission on every order</li><li>No time limit and no maximum</li><li>For customers and independent captains</li></ul><a href="referral.html" class="btn btn--primary btn--shine">Start sharing your link →</a></div>
       <div class="aud-panel__img" data-tilt><img src="assets/3d/profit.webp" alt="" loading="lazy"></div></div></div>
 </div></section><section class="section section--tint"><div class="container">
-  <div class="section-head"><span class="eyebrow">Trust & support</span><h2>Protection at every step</h2></div>
+  <div class="section-head"><span class="eyebrow">Trust, safety & support</span><h2>Real protection at every step of the journey</h2><p>Snova's rules are built to protect both customers and captains with clarity and fairness.</p></div>
   <div class="trust">
-    <article class="trust__big"><img src="assets/3d/wallet.webp" alt="" loading="lazy"><div><h3>Payment you can trust</h3><p>You pay only when you choose your captain, and every order has a clear record in the app.</p></div></article>
-    <article class="trust__big"><img src="assets/3d/support.webp" alt="" loading="lazy"><div><h3>Support when you need it</h3><p>Our team answers in Arabic and English and follows up on every issue.</p></div></article>
-    <div class="features"><article class="feature"><div class="feature__icon feature__icon--emoji">📸</div><h3>Photo proof</h3><p>Pickup and delivery photos on every order.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">✅</div><h3>Verified accounts</h3><p>Captains and companies are reviewed before they start.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">🧾</div><h3>Clear records</h3><p>Every order and payout is recorded in the app.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">🌐</div><h3>Your language</h3><p>The app works in Arabic and English.</p></article></div>
+    <article class="trust__big"><img src="assets/3d/wallet.webp" alt="" loading="lazy"><div><span class="pill">Protected</span><h3>Protected payment</h3><p>Your payment is held safely and released to the captain only after the service is completed and confirmed.</p></div></article>
+    <article class="trust__big"><img src="assets/3d/support.webp" alt="" loading="lazy"><div><span class="pill">24/7</span><h3>24/7 smart & human support</h3><p>Instant help in Arabic and English, with a support team ready for anything more complex.</p></div></article>
+    <div class="features"><article class="feature"><div class="feature__icon feature__icon--emoji">📸</div><h3>Photo proof</h3><p>Clear pickup and hand-over photos protect the sender and the courier.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">✅</div><h3>Verified accounts</h3><p>Every captain and company account is reviewed and approved before it starts.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">⚖️</div><h3>Fair cancellation</h3><p>Flexible free cancellation before the captain moves, and fair compensation after.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">🧾</div><h3>Clear invoices</h3><p>Every order has a clear invoice you can save or print.</p></article></div>
+  </div>
+</div></section><section class="section" id="faq"><div class="container container--narrow">
+  <div class="section-head"><span class="eyebrow">Questions & answers</span><h2>Everything you need to know about Snova</h2><p>Clear answers to the most common questions from customers, captains and companies.</p></div>
+  <div class="ffilter" data-ffilter><div class="ffilter__chips"><button type="button" class="fchip is-active" data-cat="all">All</button><button type="button" class="fchip" data-cat="pay">Orders & payment</button><button type="button" class="fchip" data-cat="svc">Services & coverage</button><button type="button" class="fchip" data-cat="cap">Captains & companies</button></div><div class="faq"><details data-cat="pay" open><summary>How do I book a delivery or service on Snova?</summary><p>Open the app, pick the service and vehicle, set the pickup and drop-off points and attach a parcel photo. You see the price immediately, then choose your captain and pay.</p></details><details data-cat="pay"><summary>How does Snova's payment protection work?</summary><p>Your payment is held safely and released to the captain only after the service is completed.</p></details><details data-cat="pay"><summary>Can I cancel an order after paying, and what fees apply?</summary><p>You can cancel for free before the captain starts moving. After that, a fair fee may apply to compensate the captain for the distance already driven.</p></details><details data-cat="pay"><summary>Can I track my courier live on the map?</summary><p>Yes. You follow the captain live with a real road arrival time, and you can share the tracking with the recipient.</p></details><details data-cat="svc"><summary>Which areas and services does Snova cover?</summary><p>All seven emirates, with parcels and documents, mobile car wash, cargo vans, refrigerated transport, roadside assistance and towing, and water delivery.</p></details><details data-cat="svc"><summary>What is the distance limit for bikes versus cars and vans?</summary><p>Bikes take orders up to 40 km. Cars and vans have no distance limit, including between emirates.</p></details><details data-cat="svc"><summary>How does the mobile car wash service work?</summary><p>Choose your vehicle type and wash package and drop your pin. An equipped team comes to your home or office, and you see the estimated finish time.</p></details><details data-cat="cap"><summary>How do I join Snova as an independent captain?</summary><p>Download the captain app, register with your documents and vehicle, and start receiving orders once your account is approved.</p></details><details data-cat="cap"><summary>How do I register a company and add its employees?</summary><p>Apply on the Snova for Companies page. After your company is created you get an invite link to set your password, then you generate a code for each employee.</p></details><details data-cat="cap"><summary>How do Snova's referral rewards work?</summary><p>Share your permanent link. You get 15% of Snova's commission on every order completed by the people who join with it, with no time limit.</p></details></div></div>
+</div></section><section class="section"><div class="container">
+  <div class="trycta">
+    <div>
+      <span class="eyebrow">Available on iOS & Android</span>
+      <h2>Try Snova today and feel the difference</h2>
+      <p class="lead">Download Snova for free, set up your first order in seconds, and choose the captain who suits you.</p>
+      <div class="trycta__opts">
+        <div class="tryopt"><span>📱</span><div><b>Customer app</b><small>Send, choose your captain and follow every step.</small></div></div>
+        <div class="tryopt"><span>🛵</span><div><b>Captain app</b><small>For independent captains and company employees.</small></div></div>
+      </div>
+      <div class="store-row"><a href="#" class="store-btn store-btn--dark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.37 1.43c0 1.14-.46 2.2-1.2 3-.8.86-2.1 1.52-3.16 1.44-.13-1.1.42-2.27 1.15-3.04.81-.86 2.2-1.5 3.21-1.4zM20.5 17.2c-.55 1.27-.82 1.84-1.53 2.96-.99 1.57-2.39 3.52-4.12 3.53-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1-4.07.99-1.73-.02-3.05-1.78-4.04-3.35C-.06 15.94-.35 10.83 1.47 8.08 2.76 6.12 4.8 4.97 6.71 4.97c1.95 0 3.18 1.07 4.79 1.07 1.56 0 2.51-1.07 4.77-1.07 1.7 0 3.5.93 4.79 2.53-4.21 2.31-3.53 8.32-.56 9.7z"/></svg><span><small>Download on the</small>App Store</span></a>
+<a href="#" class="store-btn store-btn--dark"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11.6 11.6 2.5 2.5-11.7 6.7 9.2-9.2zm3.9-3.1 2.6 1.5c.8.5.8 1.6 0 2.1l-2.6 1.5-2.8-2.8 2.8-2.3zM6 1.4l11.7 6.7-2.5 2.5L6 1.4z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
+    </div>
+    <div class="trycta__img" data-tilt><img src="assets/3d/parcel.webp" alt="" loading="lazy"><img src="assets/logo.png" alt="" class="trycta__logo"></div>
   </div>
 </div></section>
-<section class="section section--dark"><div class="container"><div class="section-head section-head--light"><span class="eyebrow eyebrow--light">In numbers</span><h2>One app, the whole UAE</h2></div>
-<div class="stats"><div><b data-count="7">7</b><span>Emirates</span></div><div><b data-count="8">8</b><span>Services</span></div><div><b data-count="3">3</b><span>Delivery speeds</span></div><div><b data-count="2">2</b><span>Languages</span></div></div></div></section>
-<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Who Snova is for</span><h2>One community</h2></div>
-<div class="features features--3"><article class="feature"><div class="feature__icon feature__icon--emoji">📱</div><h3>Senders</h3><p>People and shops who want to send with full control.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">🛵</div><h3>Captains</h3><p>Independent captains who earn on their own schedule.</p></article><article class="feature"><div class="feature__icon feature__icon--emoji">🏢</div><h3>Companies</h3><p>Delivery, roadside and car-wash companies with their employees.</p></article></div></div></section>
-<section class="cta"><div class="cta__rings"><span></span><span></span><span></span></div><div class="container cta__inner"><img src="assets/logo.png" alt="" class="cta__logo"><h2>Ready for your first delivery?</h2><p>Set up your order and pick the captain who suits you.</p><div class="cta__btns"><a href="apps.html" class="btn btn--white btn--shine">Download the app</a><a href="index.html#how" class="btn btn--ghost-light">See how it works</a></div></div></section>
 </main>
 <footer class="footer">
   <div class="footer__wave"></div>
