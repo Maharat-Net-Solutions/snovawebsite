@@ -64,6 +64,7 @@
   <g class="route__bike"><circle r="16"/><text y="6" text-anchor="middle">🛵</text>
     <animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#routePath"/></animateMotion></g>
 </svg>
+      <img src="assets/3d/parcel.webp" alt="" class="hero-float hero-float--parcel"><img src="assets/3d/wallet.webp" alt="" class="hero-float hero-float--wallet">
       <div class="phone phone--back"><img src="assets/customer-map.jpg" alt=""></div>
       <div class="phone phone--front"><img src="assets/customer-order.jpg" alt=""></div>
       <div class="float-card float-card--offers">
@@ -113,6 +114,55 @@
   <div class="steps"><article class="step"><span class="step__num">01</span><div class="step__icon">📝</div><h3>Set up your order</h3><p>Add the pickup and drop-off, the recipient, the parcel and the vehicle.</p></article><article class="step"><span class="step__num">02</span><div class="step__icon">📨</div><h3>Get captain offers</h3><p>Nearby captains ready to take it send their offers in seconds.</p></article><article class="step"><span class="step__num">03</span><div class="step__icon">✅</div><h3>Choose and pay</h3><p>Compare price, rating and distance, pick your captain and pay.</p></article><article class="step"><span class="step__num">04</span><div class="step__icon">📍</div><h3>Track it to the door</h3><p>Follow the captain live and share tracking with the recipient.</p></article></div>
 </div></section>
 
+<section class="section section--sim" id="try"><div class="container">
+  <div class="section-head"><span class="eyebrow">Interactive demo</span><h2>Try the Snova experience right here</h2><p>Tap through a full order, from setting it up to rating your captain. Example prices for the demo only.</p></div>
+  <div class="sim" data-sim data-cur="AED">
+    <ol class="sim__steps"><li class="sim-step is-active" data-step="0"><span>1</span><div><b>Set up the order</b><small>Pick a service and a speed. The price updates instantly.</small></div></li><li class="sim-step" data-step="1"><span>2</span><div><b>Receive offers</b><small>Nearby captains send their offers. You compare and choose.</small></div></li><li class="sim-step" data-step="2"><span>3</span><div><b>Track live</b><small>Follow the captain on the map until the door.</small></div></li><li class="sim-step" data-step="3"><span>4</span><div><b>Delivered & rated</b><small>A proof photo, then you rate your captain.</small></div></li></ol>
+    <div class="sim__device">
+      <div class="sim__phone">
+        <div class="sim__notch"></div>
+        <div class="sim__status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="sim__screens">
+          <div class="sim-screen is-active" data-screen="0">
+            <div class="sim-head"><img src="assets/logo.png" alt=""><b>New order</b></div>
+            <div class="sim-route"><p><i class="dot dot--g"></i>Dubai Marina</p><p><i class="dot dot--b"></i>Business Bay</p></div>
+            <small class="sim-label">Service</small><div class="sim-chips"><button type="button" class="sim-chip is-active" data-svc="parcel" data-base="15"><span>📦</span>Parcel</button><button type="button" class="sim-chip" data-svc="wash" data-base="45"><span>🧽</span>Car wash</button><button type="button" class="sim-chip" data-svc="van" data-base="60"><span>🚐</span>Van</button><button type="button" class="sim-chip" data-svc="tow" data-base="120"><span>🛻</span>Tow</button></div>
+            <small class="sim-label">Speed</small><div class="sim-speeds"><button type="button" class="sim-speed is-active" data-speed="urgent" data-mult="1.0"><span>⚡</span>Urgent</button><button type="button" class="sim-speed" data-speed="normal" data-mult="0.85"><span>🕐</span>Normal</button><button type="button" class="sim-speed" data-speed="24h" data-mult="0.7"><span>📦</span>24h</button></div>
+            <div class="sim-fare"><div><small>Estimated fare</small><b><span data-fare>15</span> AED</b></div><button type="button" class="sim-btn" data-go="1">Send order ➤</button></div>
+          </div>
+          <div class="sim-screen" data-screen="1">
+            <div class="sim-head"><button type="button" class="sim-back" data-go="0">‹</button><b>Captain offers</b></div>
+            <div class="sim-radar"><span></span><span></span><span></span><i>🛵</i></div>
+            <p class="sim-searching">Finding captains near you…</p>
+            <div class="sim-offers"><button type="button" class="sim-offer" data-i="0" data-eta="6"><span class="avatar">A</span><div><b>Ahmed</b><small>★ 4.9 · <span data-eta-t>6</span> min</small></div><span class="sim-offer__price" data-delta="-2"></span></button><button type="button" class="sim-offer" data-i="1" data-eta="4"><span class="avatar">K</span><div><b>Khalid</b><small>★ 4.8 · <span data-eta-t>4</span> min</small></div><span class="sim-offer__price" data-delta="0"></span></button><button type="button" class="sim-offer" data-i="2" data-eta="9"><span class="avatar">R</span><div><b>Rami</b><small>★ 4.7 · <span data-eta-t>9</span> min</small></div><span class="sim-offer__price" data-delta="3"></span></button></div>
+            <p class="sim-hint">Tap an offer to choose your captain</p>
+          </div>
+          <div class="sim-screen" data-screen="2">
+            <div class="sim-head"><b>Live tracking</b><span class="sim-eta"><b data-eta>6</b> min</span></div>
+            <svg class="sim-map" viewBox="0 0 300 260" aria-hidden="true">
+              <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dbe7f7" stroke-width="1"/></pattern></defs>
+              <rect width="300" height="260" fill="#f2f7ff"/><rect width="300" height="260" fill="url(#g)"/>
+              <path d="M0 70 Q150 40 300 90" stroke="#fff" stroke-width="14" fill="none"/><path d="M90 0 L120 260" stroke="#fff" stroke-width="12"/><path d="M0 190 Q160 170 300 210" stroke="#fff" stroke-width="10" fill="none"/>
+              <path id="simRoute" d="M40 220 C 90 200, 80 140, 140 130 S 230 110, 255 45" fill="none" stroke="#1673ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0"/>
+              <circle cx="40" cy="220" r="8" fill="#13c39a"/><circle cx="255" cy="45" r="8" fill="#1673ff"/>
+              <g class="sim-bike"><circle r="15" fill="#fff" stroke="#1673ff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15">🛵</text></g>
+            </svg>
+            <div class="sim-captain"><span class="avatar" data-cap-av>K</span><div><b data-cap-name>Khalid</b><small>★ <span data-cap-r>4.8</span> · <span data-cap-price></span> AED</small></div><span class="sim-call">💬</span></div>
+            <ul class="sim-timeline"><li class="is-done">Order accepted</li><li data-tl="1">Picked up · photo ✓</li><li data-tl="2">On the way</li><li data-tl="3">Delivered</li></ul>
+          </div>
+          <div class="sim-screen" data-screen="3">
+            <div class="sim-done"><div class="sim-check">✓</div><h4>Delivered!</h4><p>Proof photo at the door</p>
+              <div class="sim-proof"><img src="assets/3d/parcel.webp" alt=""><span>📸 Delivery photo</span></div>
+              <p class="sim-rate-l">Rate your captain</p><div class="sim-stars"><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5">★</button></div>
+              <p class="sim-thanks">Thank you! 💙</p>
+              <button type="button" class="sim-btn sim-btn--ghost" data-go="0">Try again</button></div>
+          </div>
+        </div>
+      </div>
+      <img src="assets/3d/parcel.webp" alt="" class="sim__float sim__float--1"><img src="assets/3d/wallet.webp" alt="" class="sim__float sim__float--2">
+    </div>
+  </div>
+</div></section>
 <section class="section" id="explore"><div class="container">
   <div class="section-head"><span class="eyebrow">Interactive 3D services</span><h2>Choose the right vehicle and service for every job</h2><p>Move your pointer over the stage to look around, and pick a service below.</p></div>
   <div class="explorer" data-explorer>
@@ -203,8 +253,19 @@
 </div></div></section>
 
 <section class="section section--dark" id="uae"><div class="container">
+  <div class="uae-split"><div>
   <div class="section-head section-head--light section-head--start"><span class="eyebrow eyebrow--light">Across all seven emirates</span><h2>Delivering across the UAE</h2><p>Send within your city or between emirates.</p></div>
   <ul class="emirates"><li><a href="deliver-dubai.html">Dubai</a></li><li><a href="deliver-abu-dhabi.html">Abu Dhabi</a></li><li><a href="deliver-sharjah.html">Sharjah</a></li><li><a href="deliver-ajman.html">Ajman</a></li><li><a href="deliver-ras-al-khaimah.html">Ras Al Khaimah</a></li><li><a href="deliver-fujairah.html">Fujairah</a></li><li><a href="deliver-umm-al-quwain.html">Umm Al Quwain</a></li><li><a href="deliver-al-ain.html">Al Ain</a></li></ul>
+  </div><div class="uae-map" aria-label="Map of the emirates Snova covers">
+  <svg viewBox="0 0 560 460">
+    <defs><radialGradient id="mapGlow"><stop offset="0" stop-color="#2f8cff" stop-opacity=".35"/><stop offset="1" stop-color="#2f8cff" stop-opacity="0"/></radialGradient>
+      <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="rgba(255,255,255,.14)"/></pattern></defs>
+    <rect width="560" height="460" fill="url(#dots)" rx="30"/>
+    <circle cx="317.3" cy="209.0" r="190" fill="url(#mapGlow)"/>
+    <path id="arc0" d="M300.2 217.8 Q223.25 167.8 146.3 374.0" class="uae-arc"/><circle r="4" class="uae-runner"><animateMotion dur="3.0s" repeatCount="indefinite" begin="0.0s"><mpath href="#arc0"/></animateMotion></circle><path id="arc2" d="M300.2 217.8 Q315.4 130.4 330.6 180.4" class="uae-arc"/><circle r="4" class="uae-runner"><animateMotion dur="3.8s" repeatCount="indefinite" begin="0.6s"><mpath href="#arc2"/></animateMotion></circle><path id="arc3" d="M300.2 217.8 Q332.5 106.19999999999999 364.8 156.2" class="uae-arc"/><circle r="4" class="uae-runner"><animateMotion dur="4.2s" repeatCount="indefinite" begin="0.9s"><mpath href="#arc3"/></animateMotion></circle><path id="arc4" d="M300.2 217.8 Q345.79999999999995 71.0 391.4 121.0" class="uae-arc"/><circle r="4" class="uae-runner"><animateMotion dur="4.6s" repeatCount="indefinite" begin="1.2s"><mpath href="#arc4"/></animateMotion></circle><path id="arc5" d="M300.2 217.8 Q376.2 27.0 452.2 77.0" class="uae-arc"/><circle r="4" class="uae-runner"><animateMotion dur="5.0s" repeatCount="indefinite" begin="1.5s"><mpath href="#arc5"/></animateMotion></circle><path id="arc6" d="M300.2 217.8 Q409.45000000000005 167.8 518.7 226.6" class="uae-arc"/><circle r="4" class="uae-runner"><animateMotion dur="5.4s" repeatCount="indefinite" begin="1.8s"><mpath href="#arc6"/></animateMotion></circle><path id="arc7" d="M300.2 217.8 Q355.29999999999995 167.8 410.4 426.8" class="uae-arc"/><circle r="4" class="uae-runner"><animateMotion dur="5.8s" repeatCount="indefinite" begin="2.1s"><mpath href="#arc7"/></animateMotion></circle><a href="deliver-abu-dhabi.html" class="uae-city"><circle cx="146.3" cy="374.0" r="16" class="uae-pulse"/><circle cx="146.3" cy="374.0" r="7" class="uae-dot"/><text x="132.3" y="379.0" text-anchor="end">Abu Dhabi</text></a><a href="deliver-dubai.html" class="uae-city uae-city--hub"><circle cx="300.2" cy="217.8" r="16" class="uae-pulse"/><circle cx="300.2" cy="217.8" r="7" class="uae-dot"/><text x="286.2" y="233.8" text-anchor="end">Dubai</text></a><a href="deliver-sharjah.html" class="uae-city"><circle cx="330.6" cy="180.4" r="16" class="uae-pulse"/><circle cx="330.6" cy="180.4" r="7" class="uae-dot"/><text x="316.6" y="176.4" text-anchor="end">Sharjah</text></a><a href="deliver-ajman.html" class="uae-city"><circle cx="364.8" cy="156.2" r="16" class="uae-pulse"/><circle cx="364.8" cy="156.2" r="7" class="uae-dot"/><text x="378.8" y="165.2" text-anchor="start">Ajman</text></a><a href="deliver-umm-al-quwain.html" class="uae-city"><circle cx="391.4" cy="121.0" r="16" class="uae-pulse"/><circle cx="391.4" cy="121.0" r="7" class="uae-dot"/><text x="405.4" y="125.0" text-anchor="start">Umm Al Quwain</text></a><a href="deliver-ras-al-khaimah.html" class="uae-city"><circle cx="452.2" cy="77.0" r="16" class="uae-pulse"/><circle cx="452.2" cy="77.0" r="7" class="uae-dot"/><text x="438.2" y="63.0" text-anchor="end">Ras Al Khaimah</text></a><a href="deliver-fujairah.html" class="uae-city"><circle cx="518.7" cy="226.6" r="16" class="uae-pulse"/><circle cx="518.7" cy="226.6" r="7" class="uae-dot"/><text x="504.70000000000005" y="212.6" text-anchor="end">Fujairah</text></a><a href="deliver-al-ain.html" class="uae-city"><circle cx="410.4" cy="426.8" r="16" class="uae-pulse"/><circle cx="410.4" cy="426.8" r="7" class="uae-dot"/><text x="396.4" y="431.8" text-anchor="end">Al Ain</text></a>
+  </svg>
+  <p class="uae-map__note">Tap a city to see delivery there</p>
+</div></div>
   <div class="stats"><div><b data-count="7">7</b><span>Emirates covered</span></div><div><b data-count="8">8</b><span>Services</span></div><div><b data-count="3">3</b><span>Delivery speeds</span></div><div><b>24/7</b><span>Ordering</span></div></div>
 </div></section>
 <section class="section section--tint"><div class="container faq-wrap">

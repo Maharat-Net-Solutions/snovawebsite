@@ -182,6 +182,105 @@
     }));
   });
 
+
+  // ---------- spotlight on cards + magnetic buttons ----------
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.feature,.send-card,.step,.step3,.story-card,.vehicle,.service-type,.option-card,.perk,.tip,.value,.moment,.speed,.trust__big,.kpi,.hstats > div').forEach(el => {
+      el.classList.add('spot');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    document.querySelectorAll('.btn--primary,.btn--white').forEach(b => {
+      b.classList.add('btn--magnetic');
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px, ${(e.clientY - r.top - r.height / 2) * .25}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+  }
+
+  // ---------- interactive order demo ----------
+  document.querySelectorAll('[data-sim]').forEach(sim => {
+    const screens = [...sim.querySelectorAll('.sim-screen')], steps = [...sim.querySelectorAll('.sim-step')];
+    const fareEl = sim.querySelector('[data-fare]');
+    let fare = 15, timers = [], cur = 0, chosen = null;
+    const clear = () => { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; };
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const calc = () => {
+      const base = +sim.querySelector('.sim-chip.is-active').dataset.base;
+      const m = +sim.querySelector('.sim-speed.is-active').dataset.mult;
+      const target = Math.max(10, Math.round(base * m));
+      const from = fare, t0 = performance.now();
+      const tick = t => { const p = Math.min((t - t0) / 400, 1); fareEl.textContent = Math.round(from + (target - from) * p); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); fare = target;
+    };
+    sim.querySelectorAll('.sim-chip').forEach(c => c.addEventListener('click', () => { sim.querySelectorAll('.sim-chip').forEach(x => x.classList.toggle('is-active', x === c)); calc(); }));
+    sim.querySelectorAll('.sim-speed').forEach(c => c.addEventListener('click', () => { sim.querySelectorAll('.sim-speed').forEach(x => x.classList.toggle('is-active', x === c)); calc(); }));
+
+    const go = n => {
+      clear(); cur = n;
+      screens.forEach((s, i) => s.classList.toggle('is-active', i === n));
+      steps.forEach((s, i) => { s.classList.toggle('is-active', i === n); s.classList.toggle('is-done', i < n); });
+      if (n === 1) offers();
+      if (n === 2) track();
+      if (n === 3) done();
+    };
+    const offers = () => {
+      const list = [...sim.querySelectorAll('.sim-offer')], hint = sim.querySelector('.sim-hint'), srch = sim.querySelector('.sim-searching');
+      list.forEach(o => { o.classList.remove('is-in'); o.querySelector('.sim-offer__price').textContent = Math.max(10, fare + +o.querySelector('.sim-offer__price').dataset.delta) + ' ' + sim.dataset.cur; });
+      hint.classList.remove('is-in'); srch.style.opacity = 1;
+      list.forEach((o, i) => later(() => o.classList.add('is-in'), 700 + i * 650));
+      later(() => { hint.classList.add('is-in'); srch.style.opacity = .4; }, 700 + list.length * 650);
+    };
+    sim.querySelectorAll('.sim-offer').forEach(o => o.addEventListener('click', () => {
+      chosen = o;
+      sim.querySelector('[data-cap-name]').textContent = o.querySelector('b').textContent;
+      sim.querySelector('[data-cap-av]').textContent = o.querySelector('.avatar').textContent;
+      sim.querySelector('[data-cap-r]').textContent = o.querySelector('small').textContent.match(/[\d.]+/)[0];
+      sim.querySelector('[data-cap-price]').textContent = Math.max(10, fare + +o.querySelector('.sim-offer__price').dataset.delta);
+      sim.querySelector('[data-eta]').textContent = o.dataset.eta;
+      go(2);
+    }));
+    const track = () => {
+      const path = sim.querySelector('#simRoute'), bike = sim.querySelector('.sim-bike'), eta = sim.querySelector('[data-eta]');
+      const len = path.getTotalLength(), total = 7000, start = +(chosen ? chosen.dataset.eta : 6), t0 = performance.now();
+      path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+      sim.querySelectorAll('[data-tl]').forEach(l => l.classList.remove('is-done'));
+      later(() => sim.querySelector('[data-tl="1"]').classList.add('is-done'), 900);
+      later(() => sim.querySelector('[data-tl="2"]').classList.add('is-done'), 1800);
+      let raf;
+      const step = t => {
+        if (cur !== 2) return;
+        const p = Math.min((t - t0) / total, 1), pt = path.getPointAtLength(len * p);
+        bike.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+        path.style.strokeDashoffset = len * (1 - p);
+        eta.textContent = Math.max(0, Math.ceil(start * (1 - p)));
+        if (p < 1) raf = requestAnimationFrame(step);
+        else { sim.querySelector('[data-tl="3"]').classList.add('is-done'); later(() => go(3), 700); }
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const done = () => {
+      sim.querySelectorAll('.sim-stars button').forEach(b => b.classList.remove('is-on'));
+      sim.querySelector('.sim-thanks').classList.remove('is-in');
+    };
+    sim.querySelectorAll('.sim-stars button').forEach(b => {
+      b.addEventListener('click', () => {
+        sim.querySelectorAll('.sim-stars button').forEach(x => x.classList.toggle('is-on', +x.dataset.star <= +b.dataset.star));
+        sim.querySelector('.sim-thanks').classList.add('is-in');
+      });
+    });
+    sim.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+    steps.forEach(s => s.addEventListener('click', () => {
+      const n = +s.dataset.step;
+      if (n === 2 && !chosen) chosen = sim.querySelector('.sim-offer[data-i="1"]');
+      if (n === 2) chosen.click(); else go(n);
+    }));
+  });
+
   // ---------- typing effect for codes ----------
   document.querySelectorAll('[data-typing]').forEach(el => {
     if (reduce) return;
