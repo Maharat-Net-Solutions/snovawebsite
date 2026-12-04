@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>لوحة تحكم الشركة | سنوفا</title>
-  <meta name="description" content="أدر موظفي شركتك على سنوفا.">
+  <title>معاينة لوحة الشركة | سنوفا</title>
+  <meta name="description" content="معاينة للعرض فقط للوحة شركات سنوفا.">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="alternate" hreflang="en" href="../fleet-dashboard.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
         <div class="dd__menu dd__menu--c2"><p class="dd__title">استكشف الخدمات</p><div class="dd__grid"><a href="send-documents.html"><i></i>المستندات</a><a href="send-flowers.html"><i></i>الورود</a><a href="send-pharmacy.html"><i></i>الصيدلية</a><a href="send-gifts.html"><i></i>الهدايا</a><a href="send-food.html"><i></i>الطعام</a><a href="send-electronics.html"><i></i>الإلكترونيات</a><a href="send-clothes.html"><i></i>الملابس</a><a href="send-groceries.html"><i></i>المقاضي</a><a href="send-small-box.html"><i></i>صندوق صغير</a><a href="send-furniture.html"><i></i>الأثاث</a><a href="send-roadside-assistance.html"><i></i>المساعدة على الطريق</a><a href="send-car-wash.html"><i></i>غسيل السيارات</a><a href="send-refrigerated.html"><i></i>النقل المبرّد</a><a href="send-water-delivery.html"><i></i>توصيل المياه</a></div></div>
       </div><div class="dd is-active">
         <button class="dd__btn" type="button" aria-expanded="false">انضم إلينا<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="dd__menu dd__menu--c1"><p class="dd__title">تطبيق للجميع</p><div class="dd__grid"><a href="business.html"><i></i>سنوفا للشركات</a><a href="employees.html"><i></i>موظفو الشركات</a><a href="fleet-dashboard.html"><i></i>لوحة تحكم الشركة</a><a href="become-captain.html"><i></i>كن كابتنًا</a><a href="referral.html"><i></i>رابط الإحالة – اربح 15%</a></div></div>
+        <div class="dd__menu dd__menu--c1"><p class="dd__title">تطبيق للجميع</p><div class="dd__grid"><a href="business.html"><i></i>سنوفا للشركات</a><a href="employees.html"><i></i>موظفو الشركات</a><a href="fleet-dashboard.html"><i></i>معاينة لوحة الشركة</a><a href="become-captain.html"><i></i>كن كابتنًا</a><a href="referral.html"><i></i>رابط الإحالة – اربح 15%</a></div></div>
       </div>
       <a href="contact.html" class="nav__mobile-only">تواصل معنا</a>
       <div class="lang lang--mobile"><span class="lang__btn is-active">العربية</span><a href="../fleet-dashboard.html" class="lang__btn" lang="en">EN</a></div>
@@ -46,14 +46,14 @@
 <main id="top">
 <section class="dash">
   <div class="container">
-    <nav class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="employees.html">موظفو الشركات</a><span>/</span><b>لوحة الشركة</b></nav>
-    <div class="demo-note">👀 معاينة للوحة تحكم الشركة. تُحفظ التغييرات في هذا المتصفح فقط إلى أن تُربط بخادم سنوفا.</div>
+    <nav class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="business.html">سنوفا للشركات</a><span>/</span><b>معاينة لوحة الشركة</b></nav>
+    <div class="demo-note demo-note--view">👀 <span>هذه <b>معاينة للعرض فقط</b> ببيانات توضيحية، تُظهر ما تراه شركتك بعد التسجيل. توليد الأكواد واعتماد الموظفين والسحب تتم فقط من داخل حساب شركتك.</span></div>
     <div class="dash__head">
       <div class="dash__company"><span class="avatar avatar--lg">FL</span><div>
-        <h1 class="dash__title">فاست لاين للتوصيل ذ.م.م</h1>
-        <div class="dash__badges"><span class="badge-ok">✓ نشطة</span><span class="badge-svc" id="svcBadge">🚚 توصيل · دراجة <em id="svcLock">🔒 ثابت</em></span><span class="badge-ok badge-ok--star">★ <span id="k-rating">0</span></span></div>
+        <h1 class="dash__title">فاست لاين للتوصيل ذ.م.م <small class="sample-tag">شركة توضيحية</small></h1>
+        <div class="dash__badges"><span class="badge-ok">✓ نشطة</span><span class="badge-svc">🚚 توصيل · دراجة <em>🔒 ثابت</em></span><span class="badge-ok badge-ok--star">★ <span id="k-rating">0</span></span></div>
       </div></div>
-      <button class="btn btn--primary btn--shine" data-open="codeModal">+ ولّد كود موظف</button>
+      <a href="business.html#register" class="btn btn--primary btn--shine">سجّل شركتك</a>
     </div>
     <div class="kpis kpis--5">
       <div class="kpi"><span>👥</span><div><small>الموظفون</small><b id="k-total">0</b></div></div>
@@ -62,47 +62,32 @@
       <div class="kpi"><span>📦</span><div><small>طلبات الشركة</small><b id="k-orders">0</b></div></div>
       <div class="kpi kpi--wallet"><span>👛</span><div><small>محفظة الشركة</small><b id="k-wallet">0</b></div></div>
     </div>
-    <div class="tabs" role="tablist"><button class="tab is-active" data-tab="emp">الموظفون</button><button class="tab" data-tab="codes">أكواد التسجيل <em id="codeCount">0</em></button><button class="tab" data-tab="settings">إعدادات الشركة</button></div>
+    <div class="tabs" role="tablist"><button class="tab is-active" data-tab="emp">الموظفون</button><button class="tab" data-tab="codes">أكواد التسجيل</button><button class="tab" data-tab="settings">إعدادات الشركة</button></div>
     <div class="table-card tab-panel is-active" data-panel="emp">
       <div class="table-card__bar"><h3>الموظفون</h3>
         <div class="table-card__tools"><input type="search" id="q" placeholder="ابحث بالاسم أو الجوال أو اللوحة">
         <select id="f-status"><option value="">الكل</option><option value="pending">بانتظار الاعتماد</option><option value="online">متصل</option><option value="offline">غير متصل</option><option value="suspended">موقوف</option></select></div></div>
-      <div class="table-wrap"><table class="table"><thead><tr><th>الموظف</th><th>المركبة</th><th>الاعتماد</th><th>الاتصال</th><th>التوفّر</th><th>الطلبات</th><th>التقييم</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="table-wrap"><table class="table"><thead><tr><th>الموظف</th><th>المركبة</th><th>الاعتماد</th><th>الاتصال</th><th>التوفّر</th><th>الطلبات</th><th>التقييم</th></tr></thead><tbody id="rows"></tbody></table>
       <p class="table-empty" id="empty">لا يوجد موظفون مطابقون.</p></div>
     </div>
     <div class="table-card tab-panel" data-panel="codes">
-      <div class="table-card__bar"><h3>أكواد التسجيل</h3><p class="muted small">كل كود مرتبط برقم جوال واحد ويُستخدم مرة واحدة.</p></div>
-      <div class="table-wrap"><table class="table"><thead><tr><th>الكود</th><th>الجوال</th><th>تاريخ الإنشاء</th><th>الحالة</th><th></th></tr></thead><tbody id="codeRows"></tbody></table>
-      <p class="table-empty" id="codeEmpty">لا توجد أكواد بعد. ولّد كودًا لأول موظف.</p></div>
+      <div class="table-card__bar"><h3>أكواد التسجيل</h3><p class="muted small">كل كود مرتبط برقم جوال واحد ويُستخدم مرة واحدة، ويُولَّد من حساب شركتك.</p></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>الكود</th><th>الجوال</th><th>تاريخ الإنشاء</th><th>الحالة</th></tr></thead><tbody id="codeRows"></tbody></table></div>
     </div>
     <div class="table-card tab-panel settings" data-panel="settings">
       <div class="settings__grid">
-        <div><h3>نوع الخدمة</h3><p class="muted small" id="svcHelp"></p>
-          <select id="svcSelect" class="settings__select"><option value="delivery-bike">🚚 توصيل · دراجة</option><option value="delivery-car">🚚 توصيل · سيارة</option><option value="delivery-van">🚚 توصيل · فان</option><option value="delivery-truck">🚚 توصيل · شاحنة</option><option value="roadside">🛻 مساعدة على الطريق</option><option value="carwash">🧽 غسيل سيارات</option></select></div>
-        <div><h3>صورة الشركة</h3><p class="muted small">صورة واحدة تظهر لجميع موظفيك.</p><input type="file" accept="image/*"></div>
-        <div><h3>الحساب البنكي</h3><p class="muted small">تُحوَّل السحوبات إلى حساب الشركة.</p><input placeholder="AE00 0000 0000 0000 0000 000" dir="ltr"><button class="btn btn--outline btn--sm" style="margin-top:.8rem" type="button">طلب سحب</button></div>
+        <div class="setting-ro"><h3>نوع الخدمة</h3><p class="setting-ro__val">🚚 توصيل · دراجة <em>🔒</em></p><p class="muted small">يُحدَّد عند إنشاء الشركة، ويمكن تعديله ما دامت الشركة بلا موظفين.</p></div>
+        <div class="setting-ro"><h3>صورة الشركة</h3><p class="setting-ro__val"><span class="avatar avatar--sq">FL</span></p><p class="muted small">صورة واحدة تظهر للعملاء لجميع موظفيك.</p></div>
+        <div class="setting-ro"><h3>الحساب البنكي</h3><p class="setting-ro__val" dir="ltr">AE•• •••• •••• •••• 4521</p><p class="muted small">تُحوَّل السحوبات من محفظة الشركة إلى هذا الحساب.</p></div>
       </div>
+    </div>
+    <div class="dash-cta">
+      <div><span class="eyebrow">في حساب شركتك</span><h2>ما يمكن لشركتك فعله</h2><p class="lead">بعد أن تنشئ سنوفا شركتك يصلك رابط دعوة، فتضع كلمة مرورك بنفسك وتدير كل شيء من اللوحة.</p>
+        <div class="page-hero__btns"><a href="business.html#register" class="btn btn--primary btn--shine">سجّل شركتك</a><a href="employees.html" class="btn btn--outline">كيف ينضم الموظفون</a></div></div>
+      <div class="veh-card"><div class="veh-row"><span>🔢</span><div><b>توليد أكواد الموظفين</b><small>كود لمرة واحدة لكل موظف، مرتبط برقم جواله.</small></div></div><div class="veh-row"><span>✅</span><div><b>اعتماد المستندات والمركبات</b><small>راجع كل موظف قبل أن يستقبل الطلبات.</small></div></div><div class="veh-row"><span>⏸️</span><div><b>إيقاف الحسابات أو إغلاقها</b><small>أوقف أي موظف متى شئت، وتبقى طلباته السابقة لديك.</small></div></div><div class="veh-row"><span>👛</span><div><b>المحفظة والسحب</b><small>كل الأرباح في محفظة الشركة وتُحوَّل إلى حسابك البنكي.</small></div></div></div>
     </div>
   </div>
 </section>
-<div class="modal" id="codeModal" aria-hidden="true"><div class="modal__box">
-  <button class="modal__x" data-close aria-label="Close">✕</button>
-  <h3>توليد كود تسجيل</h3>
-  <p class="muted small">يرتبط الكود بهذا الرقم، فلا يستخدمه إلا هذا الموظف ولمرة واحدة.</p>
-  <form class="form form--flat" id="codeForm">
-    <label>جوال الموظف<div class="phone-input" dir="ltr"><span>🇦🇪 +971</span><input required name="phone" pattern="5[0-9]{8}" placeholder="5XXXXXXXX"></div></label>
-    <label>اسم الموظف (للتذكير)<input name="name" required></label>
-    <div class="stepper__actions"><button type="button" class="btn btn--outline" data-close>إلغاء</button><button class="btn btn--primary" type="submit">توليد</button></div>
-  </form>
-  <div class="code-result" id="codeResult"><small>أرسل هذا الكود إلى الموظف</small><b id="newCode"></b><button class="btn btn--outline btn--sm" id="copyCode" type="button">نسخ</button></div>
-</div></div>
-<div class="modal" id="reviewModal" aria-hidden="true"><div class="modal__box">
-  <button class="modal__x" data-close aria-label="Close">✕</button>
-  <h3 id="reviewTitle"></h3>
-  <p class="muted small">راجع المستندات والمركبة قبل الاعتماد. يطّلع فريق سنوفا على اعتماداتك.</p>
-  <div class="docs" id="reviewDocs"></div>
-  <div class="stepper__actions"><button type="button" class="btn btn--outline" data-close>لاحقًا</button><button class="btn btn--primary" id="approveBtn" type="button">✓ اعتماد الموظف</button></div>
-</div></div>
 </main>
 <footer class="footer">
   <div class="footer__wave"></div>
@@ -115,7 +100,7 @@
     </div>
     <div><h4>الشركة</h4><a href="about.html">من نحن</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">تواصل معنا</a><a href="apps.html">التطبيقات</a></div>
     <div><h4>أرسل</h4><a href="delivery-urgent.html">توصيل مستعجل</a><a href="delivery-normal.html">توصيل عادي</a><a href="delivery-24h.html">خلال 24 ساعة</a><a href="send-roadside-assistance.html">المساعدة على الطريق</a><a href="send-car-wash.html">غسيل السيارات</a></div>
-    <div><h4>المنصة</h4><a href="business.html">سنوفا للشركات</a><a href="employees.html">موظفو الشركات</a><a href="fleet-dashboard.html">لوحة الشركة</a><a href="become-captain.html">كن كابتنًا</a><a href="referral.html">رابط الإحالة</a></div>
+    <div><h4>المنصة</h4><a href="business.html">سنوفا للشركات</a><a href="employees.html">موظفو الشركات</a><a href="fleet-dashboard.html">معاينة لوحة الشركة</a><a href="become-captain.html">كن كابتنًا</a><a href="referral.html">رابط الإحالة</a></div>
     <div><h4>قانوني</h4><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a><a href="delete-account.html">حذف حسابي</a></div>
   </div>
   <div class="container footer__cities"><b>نوصّل في:</b><a href="deliver-dubai.html">دبي</a><a href="deliver-abu-dhabi.html">أبوظبي</a><a href="deliver-sharjah.html">الشارقة</a><a href="deliver-ajman.html">عجمان</a><a href="deliver-ras-al-khaimah.html">رأس الخيمة</a><a href="deliver-fujairah.html">الفجيرة</a><a href="deliver-umm-al-quwain.html">أم القيوين</a><a href="deliver-al-ain.html">العين</a></div>

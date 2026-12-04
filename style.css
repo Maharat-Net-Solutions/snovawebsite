@@ -1016,3 +1016,14 @@ html,body{overflow-x:clip}
   .phone.phone--combo{width:128px;border-radius:26px;padding:6px}
   .phone.phone--combo img{border-radius:21px}
 }
+
+/* ---------- v7: view-only dashboard preview ---------- */
+.demo-note--view{display:flex;gap:.6rem;align-items:flex-start;background:#eef5ff;border-color:#cfe0ff;color:var(--navy);font-weight:500}
+.demo-note--view b{font-weight:800}
+.sample-tag{display:inline-block;vertical-align:middle;font-size:.75rem;font-weight:700;color:var(--muted);background:#eef1f6;padding:.25rem .7rem;border-radius:999px;margin-inline-start:.4rem}
+.setting-ro{background:var(--tint);border-radius:18px;padding:1.2rem}
+.setting-ro__val{font-weight:800;color:var(--ink);margin:.5rem 0;display:flex;align-items:center;gap:.5rem}
+.setting-ro__val em{font-style:normal}
+.dash-cta{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;margin-top:2.4rem;background:#fff;border:1px solid var(--line);border-radius:28px;padding:2.2rem;box-shadow:var(--shadow-sm)}
+.dash-cta h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+@media (max-width:1080px){.dash-cta{grid-template-columns:1fr}}

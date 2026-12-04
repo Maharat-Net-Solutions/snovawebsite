@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Company dashboard | Snova</title>
-  <meta name="description" content="Manage your company employees on Snova.">
+  <title>Company dashboard preview | Snova</title>
+  <meta name="description" content="A view-only preview of the Snova company dashboard.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="alternate" hreflang="ar" href="ar/fleet-dashboard.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
         <div class="dd__menu dd__menu--c2"><p class="dd__title">Explore deliveries</p><div class="dd__grid"><a href="send-documents.html"><i></i>Documents</a><a href="send-flowers.html"><i></i>Flowers</a><a href="send-pharmacy.html"><i></i>Pharmacy</a><a href="send-gifts.html"><i></i>Gifts</a><a href="send-food.html"><i></i>Food</a><a href="send-electronics.html"><i></i>Electronics</a><a href="send-clothes.html"><i></i>Clothes</a><a href="send-groceries.html"><i></i>Groceries</a><a href="send-small-box.html"><i></i>Small box</a><a href="send-furniture.html"><i></i>Furniture</a><a href="send-roadside-assistance.html"><i></i>Roadside Assistance</a><a href="send-car-wash.html"><i></i>Car Wash</a><a href="send-refrigerated.html"><i></i>Refrigerated</a><a href="send-water-delivery.html"><i></i>Water Delivery</a></div></div>
       </div><div class="dd is-active">
         <button class="dd__btn" type="button" aria-expanded="false">Join the Community<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="dd__menu dd__menu--c1"><p class="dd__title">The app for everyone</p><div class="dd__grid"><a href="business.html"><i></i>Snova for Companies</a><a href="employees.html"><i></i>Company employees</a><a href="fleet-dashboard.html"><i></i>Company dashboard</a><a href="become-captain.html"><i></i>Become a Captain</a><a href="referral.html"><i></i>Referral link – earn 15%</a></div></div>
+        <div class="dd__menu dd__menu--c1"><p class="dd__title">The app for everyone</p><div class="dd__grid"><a href="business.html"><i></i>Snova for Companies</a><a href="employees.html"><i></i>Company employees</a><a href="fleet-dashboard.html"><i></i>Dashboard preview</a><a href="become-captain.html"><i></i>Become a Captain</a><a href="referral.html"><i></i>Referral link – earn 15%</a></div></div>
       </div>
       <a href="contact.html" class="nav__mobile-only">Contact</a>
       <div class="lang lang--mobile"><a href="ar/fleet-dashboard.html" class="lang__btn" lang="ar">العربية</a><span class="lang__btn is-active">EN</span></div>
@@ -46,14 +46,14 @@
 <main id="top">
 <section class="dash">
   <div class="container">
-    <nav class="crumbs"><a href="index.html">Home</a><span>/</span><a href="employees.html">Company employees</a><span>/</span><b>Company dashboard</b></nav>
-    <div class="demo-note">👀 Preview of the company dashboard. Changes are saved in this browser only until it is connected to the Snova server.</div>
+    <nav class="crumbs"><a href="index.html">Home</a><span>/</span><a href="business.html">Snova for Companies</a><span>/</span><b>Dashboard preview</b></nav>
+    <div class="demo-note demo-note--view">👀 <span>This is a <b>view-only preview</b> with sample data, showing what your company sees after registration. Generating codes, approving employees and withdrawals are done only inside your company account.</span></div>
     <div class="dash__head">
       <div class="dash__company"><span class="avatar avatar--lg">FL</span><div>
-        <h1 class="dash__title">Fast Line Delivery LLC</h1>
-        <div class="dash__badges"><span class="badge-ok">✓ Active</span><span class="badge-svc" id="svcBadge">🚚 Delivery · Bike <em id="svcLock">🔒 Locked</em></span><span class="badge-ok badge-ok--star">★ <span id="k-rating">0</span></span></div>
+        <h1 class="dash__title">Fast Line Delivery LLC <small class="sample-tag">Sample company</small></h1>
+        <div class="dash__badges"><span class="badge-ok">✓ Active</span><span class="badge-svc">🚚 Delivery · Bike <em>🔒 Fixed</em></span><span class="badge-ok badge-ok--star">★ <span id="k-rating">0</span></span></div>
       </div></div>
-      <button class="btn btn--primary btn--shine" data-open="codeModal">+ Generate employee code</button>
+      <a href="business.html#register" class="btn btn--primary btn--shine">Register your company</a>
     </div>
     <div class="kpis kpis--5">
       <div class="kpi"><span>👥</span><div><small>Employees</small><b id="k-total">0</b></div></div>
@@ -62,47 +62,32 @@
       <div class="kpi"><span>📦</span><div><small>Company orders</small><b id="k-orders">0</b></div></div>
       <div class="kpi kpi--wallet"><span>👛</span><div><small>Company wallet</small><b id="k-wallet">0</b></div></div>
     </div>
-    <div class="tabs" role="tablist"><button class="tab is-active" data-tab="emp">Employees</button><button class="tab" data-tab="codes">Registration codes <em id="codeCount">0</em></button><button class="tab" data-tab="settings">Company settings</button></div>
+    <div class="tabs" role="tablist"><button class="tab is-active" data-tab="emp">Employees</button><button class="tab" data-tab="codes">Registration codes</button><button class="tab" data-tab="settings">Company settings</button></div>
     <div class="table-card tab-panel is-active" data-panel="emp">
       <div class="table-card__bar"><h3>Employees</h3>
         <div class="table-card__tools"><input type="search" id="q" placeholder="Search name, phone or plate">
         <select id="f-status"><option value="">All</option><option value="pending">Pending approval</option><option value="online">Online</option><option value="offline">Offline</option><option value="suspended">Suspended</option></select></div></div>
-      <div class="table-wrap"><table class="table"><thead><tr><th>Employee</th><th>Vehicle</th><th>Approval</th><th>Connection</th><th>Availability</th><th>Orders</th><th>Rating</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Employee</th><th>Vehicle</th><th>Approval</th><th>Connection</th><th>Availability</th><th>Orders</th><th>Rating</th></tr></thead><tbody id="rows"></tbody></table>
       <p class="table-empty" id="empty">No employees match your search.</p></div>
     </div>
     <div class="table-card tab-panel" data-panel="codes">
-      <div class="table-card__bar"><h3>Registration codes</h3><p class="muted small">Each code is linked to one mobile number and works once.</p></div>
-      <div class="table-wrap"><table class="table"><thead><tr><th>Code</th><th>Mobile</th><th>Created</th><th>Status</th><th></th></tr></thead><tbody id="codeRows"></tbody></table>
-      <p class="table-empty" id="codeEmpty">No codes yet. Generate one for your first employee.</p></div>
+      <div class="table-card__bar"><h3>Registration codes</h3><p class="muted small">Each code is linked to one mobile number and works once. Codes are created from your company account.</p></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Code</th><th>Mobile</th><th>Created</th><th>Status</th></tr></thead><tbody id="codeRows"></tbody></table></div>
     </div>
     <div class="table-card tab-panel settings" data-panel="settings">
       <div class="settings__grid">
-        <div><h3>Service type</h3><p class="muted small" id="svcHelp"></p>
-          <select id="svcSelect" class="settings__select"><option value="delivery-bike">🚚 Delivery · Bike</option><option value="delivery-car">🚚 Delivery · Car</option><option value="delivery-van">🚚 Delivery · Van</option><option value="delivery-truck">🚚 Delivery · Truck</option><option value="roadside">🛻 Roadside assistance</option><option value="carwash">🧽 Car wash</option></select></div>
-        <div><h3>Company photo</h3><p class="muted small">One photo shown for all your employees.</p><input type="file" accept="image/*"></div>
-        <div><h3>Bank account</h3><p class="muted small">Withdrawals are sent to the company account.</p><input placeholder="AE00 0000 0000 0000 0000 000" dir="ltr"><button class="btn btn--outline btn--sm" style="margin-top:.8rem" type="button">Request withdrawal</button></div>
+        <div class="setting-ro"><h3>Service type</h3><p class="setting-ro__val">🚚 Delivery · Bike <em>🔒</em></p><p class="muted small">Set when the company is created. It can be changed only while the company has no employees.</p></div>
+        <div class="setting-ro"><h3>Company photo</h3><p class="setting-ro__val"><span class="avatar avatar--sq">FL</span></p><p class="muted small">One photo shown to customers for all your employees.</p></div>
+        <div class="setting-ro"><h3>Bank account</h3><p class="setting-ro__val" dir="ltr">AE•• •••• •••• •••• 4521</p><p class="muted small">Withdrawals from the company wallet are sent here.</p></div>
       </div>
+    </div>
+    <div class="dash-cta">
+      <div><span class="eyebrow">In your company account</span><h2>What your company can do</h2><p class="lead">After Snova creates your company, you receive an invite link, set your own password and manage everything from the dashboard.</p>
+        <div class="page-hero__btns"><a href="business.html#register" class="btn btn--primary btn--shine">Register your company</a><a href="employees.html" class="btn btn--outline">How employees join</a></div></div>
+      <div class="veh-card"><div class="veh-row"><span>🔢</span><div><b>Generate employee codes</b><small>One single-use code per employee, linked to their mobile.</small></div></div><div class="veh-row"><span>✅</span><div><b>Approve documents & vehicles</b><small>Review each employee before they can take orders.</small></div></div><div class="veh-row"><span>⏸️</span><div><b>Suspend or close accounts</b><small>Stop an employee at any time; past orders stay with you.</small></div></div><div class="veh-row"><span>👛</span><div><b>Wallet & withdrawals</b><small>All earnings in the company wallet, paid to your bank.</small></div></div></div>
     </div>
   </div>
 </section>
-<div class="modal" id="codeModal" aria-hidden="true"><div class="modal__box">
-  <button class="modal__x" data-close aria-label="Close">✕</button>
-  <h3>Generate a registration code</h3>
-  <p class="muted small">The code is linked to this mobile number. Only this employee can use it, once.</p>
-  <form class="form form--flat" id="codeForm">
-    <label>Employee mobile<div class="phone-input" dir="ltr"><span>🇦🇪 +971</span><input required name="phone" pattern="5[0-9]{8}" placeholder="5XXXXXXXX"></div></label>
-    <label>Employee name (for your reference)<input name="name" required></label>
-    <div class="stepper__actions"><button type="button" class="btn btn--outline" data-close>Cancel</button><button class="btn btn--primary" type="submit">Generate</button></div>
-  </form>
-  <div class="code-result" id="codeResult"><small>Send this code to the employee</small><b id="newCode"></b><button class="btn btn--outline btn--sm" id="copyCode" type="button">Copy</button></div>
-</div></div>
-<div class="modal" id="reviewModal" aria-hidden="true"><div class="modal__box">
-  <button class="modal__x" data-close aria-label="Close">✕</button>
-  <h3 id="reviewTitle"></h3>
-  <p class="muted small">Check the documents and the vehicle before approving. Snova's team can see your approvals.</p>
-  <div class="docs" id="reviewDocs"></div>
-  <div class="stepper__actions"><button type="button" class="btn btn--outline" data-close>Later</button><button class="btn btn--primary" id="approveBtn" type="button">✓ Approve employee</button></div>
-</div></div>
 </main>
 <footer class="footer">
   <div class="footer__wave"></div>
@@ -115,7 +100,7 @@
     </div>
     <div><h4>Company</h4><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="apps.html">Apps</a></div>
     <div><h4>Send</h4><a href="delivery-urgent.html">Urgent Delivery</a><a href="delivery-normal.html">Normal Delivery</a><a href="delivery-24h.html">Within 24h</a><a href="send-roadside-assistance.html">Roadside assistance</a><a href="send-car-wash.html">Car wash</a></div>
-    <div><h4>Platform</h4><a href="business.html">Snova for Companies</a><a href="employees.html">Company employees</a><a href="fleet-dashboard.html">Company dashboard</a><a href="become-captain.html">Become a Captain</a><a href="referral.html">Referral link</a></div>
+    <div><h4>Platform</h4><a href="business.html">Snova for Companies</a><a href="employees.html">Company employees</a><a href="fleet-dashboard.html">Dashboard preview</a><a href="become-captain.html">Become a Captain</a><a href="referral.html">Referral link</a></div>
     <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-account.html">Delete my account</a></div>
   </div>
   <div class="container footer__cities"><b>We deliver in:</b><a href="deliver-dubai.html">Dubai</a><a href="deliver-abu-dhabi.html">Abu Dhabi</a><a href="deliver-sharjah.html">Sharjah</a><a href="deliver-ajman.html">Ajman</a><a href="deliver-ras-al-khaimah.html">Ras Al Khaimah</a><a href="deliver-fujairah.html">Fujairah</a><a href="deliver-umm-al-quwain.html">Umm Al Quwain</a><a href="deliver-al-ain.html">Al Ain</a></div>
