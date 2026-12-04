@@ -281,6 +281,41 @@
     }));
   });
 
+
+  // ---------- companies guide (journey) ----------
+  document.querySelectorAll('[data-journey]').forEach(box => {
+    const TIME = 4500; let timer = null, playing = !reduce, hover = false, visible = false;
+    const panel = () => box.querySelector('.jr-panel.is-active');
+    const state = new Map();
+    const show = (p, n) => {
+      const dots = [...p.querySelectorAll('.jr-dot')], cards = [...p.querySelectorAll('.jr-card')];
+      n = (n + dots.length) % dots.length; state.set(p, n);
+      dots.forEach((d, i) => { d.classList.toggle('is-active', i === n); d.classList.toggle('is-done', i < n); });
+      cards.forEach((c, i) => c.classList.toggle('is-active', i === n));
+      p.querySelector('.jr-line').style.setProperty('--p', n / (dots.length - 1));
+      const line = p.querySelector('.jr-line'); if (line.scrollWidth > line.clientWidth) line.scrollTo({ left: dots[n].offsetLeft - line.clientWidth / 2 + 55, behavior: 'smooth' });
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (playing && !hover && visible) timer = setTimeout(() => show(panel(), (state.get(panel()) || 0) + 1), TIME); };
+    box.querySelectorAll('.jr-panel').forEach(p => {
+      state.set(p, 0); p.querySelector('.jr-line').style.setProperty('--p', 0);
+      p.querySelectorAll('.jr-dot').forEach(d => d.addEventListener('click', () => show(p, +d.dataset.i)));
+      p.querySelector('.jr-prev').addEventListener('click', () => show(p, state.get(p) - 1));
+      p.querySelector('.jr-next').addEventListener('click', () => show(p, state.get(p) + 1));
+      const pb = p.querySelector('.jr-play');
+      pb.textContent = playing ? '❚❚' : '▶';
+      pb.addEventListener('click', () => { playing = !playing; box.querySelectorAll('.jr-play').forEach(b => b.textContent = playing ? '❚❚' : '▶'); schedule(); });
+    });
+    box.querySelectorAll('.jr-tab').forEach(tb => tb.addEventListener('click', () => {
+      box.querySelectorAll('.jr-tab').forEach(x => x.classList.toggle('is-active', x === tb));
+      box.querySelectorAll('.jr-panel').forEach(p => p.classList.toggle('is-active', p.dataset.track === tb.dataset.track));
+      show(panel(), 0);
+    }));
+    box.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
+    box.addEventListener('mouseleave', () => { hover = false; schedule(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) schedule(); else clearTimeout(timer); }), { threshold: .35 }).observe(box);
+  });
+
   // ---------- typing effect for codes ----------
   document.querySelectorAll('[data-typing]').forEach(el => {
     if (reduce) return;
