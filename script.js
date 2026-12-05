@@ -74,7 +74,7 @@
 
   // ---------- subtle tilt on phones (desktop) ----------
   if (!reduce && matchMedia('(hover:hover)').matches) {
-    document.querySelectorAll('.hero__visual,.page-hero__phone,.captain-visual').forEach(box => {
+    document.querySelectorAll('.hero__visual,.page-hero__phone,.captain-visual,.rvid').forEach(box => {
       box.addEventListener('mousemove', e => {
         const r = box.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -314,6 +314,19 @@
     box.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
     box.addEventListener('mouseleave', () => { hover = false; schedule(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) schedule(); else clearTimeout(timer); }), { threshold: .35 }).observe(box);
+  });
+
+
+  // ---------- referral videos (vertical) ----------
+  document.querySelectorAll('[data-rvid]').forEach(box => {
+    const v = box.querySelector('video'), bar = box.querySelector('.rvid__bar i');
+    box.querySelector('.rvid__play').addEventListener('click', () => {
+      document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); });
+      v.controls = true; const p = v.play(); if (p && p.catch) p.catch(() => {});
+    });
+    v.addEventListener('play', () => box.classList.add('is-playing'));
+    v.addEventListener('ended', () => { box.classList.remove('is-playing'); v.controls = false; bar.style.width = '0'; });
+    v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
   });
 
   // ---------- typing effect for codes ----------
