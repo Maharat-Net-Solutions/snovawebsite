@@ -21,6 +21,7 @@
     { code: 'FAST-H7C2LD', phone: '50 999 8877', created: '2026-11-20', status: 'cancelled' }
   ];
   const WALLET = 3240;
+  const BIKE = new URL('assets/app/v-bike.png', document.querySelector('script[src$="fleet.js"]').src).href;
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -38,7 +39,7 @@
       const avail = (!e.online || e.suspended) ? '—' : e.busy ? pill('busy', L('Busy', 'مشغول')) : pill('available', L('Available', 'متاح'));
       return `<tr>
         <td><div class="drv"><span class="avatar avatar--sq">FL</span><div><b>${esc(e.name)}</b><small dir="ltr">+971 ${esc(e.phone)}</small></div></div></td>
-        <td>🛵 <span dir="ltr">${esc(e.plate)}</span></td>
+        <td><img src="${BIKE}" alt="" class="vimg vimg--inline"> <span dir="ltr">${esc(e.plate)}</span></td>
         <td>${approval}</td><td>${conn}</td><td>${avail}</td>
         <td>${e.orders}</td><td>${e.rating ? '★ ' + e.rating : '—'}</td></tr>`;
     }).join('');

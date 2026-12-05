@@ -327,7 +327,7 @@
       sim.querySelector('[data-to]').textContent = dest;
       sim.querySelector('[data-ofr-price]').textContent = price;
       sim.querySelector('[data-ofr-eta]').textContent = ETA[curV()];
-      sim.querySelectorAll('[data-ofr-vimg],[data-ofr-vimg2]').forEach(i => i.src = v.img);
+      sim.querySelectorAll('[data-ofr-vimg],[data-ofr-vimg2],[data-radar-img]').forEach(i => i.src = v.img);
       sim.querySelectorAll('[data-ofr-vname],[data-ofr-vname2]').forEach(i => i.textContent = v.name);
       sim.querySelector('[data-acc]').textContent = 0;
       panel.classList.remove('has-offer'); offerCard.classList.remove('is-in', 'show-veh');

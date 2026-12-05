@@ -1600,3 +1600,37 @@ code.code,.code-card__code,.dash-preview__code b,.code-result b{font-family:ui-m
 .ofr-who{width:96px;padding-bottom:22px}
 .ofr-who b{max-width:96px;font-size:.54rem;white-space:nowrap}
 .ofr-tip{bottom:-6px}
+
+/* ---------- v14: app vehicle images instead of emojis + hero courier card ---------- */
+.vimg{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.vimg--inline{display:inline-block;width:1.7em;height:1.15em;vertical-align:middle;mix-blend-mode:multiply}
+.veh-row > span{background:#fff;overflow:hidden;padding:4px}
+.vehicle__icon{overflow:hidden;padding:8px}
+.vehicle__icon .vimg{mix-blend-mode:multiply}
+.send-card span .vimg,.feature__icon .vimg,.tryopt .vimg{padding:6px}
+.feature__icon:has(.vimg),.send-card span:has(.vimg){background:#fff}
+.page-hero__icon .vimg{padding:8px}
+.svc em .vimg{width:52px;height:34px}
+.sim-radar i .vimg{width:38px;height:30px}
+.chip-links .vimg--inline{width:2em}
+.route__bike circle{fill:#fff}
+/* hero: courier card like the app */
+.float-card--app{width:300px;padding:.8rem;background:rgba(240,245,253,.92);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8)}
+.mofr-head{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.6rem}
+.mofr-head b{font-size:.8rem;color:var(--ink)}.mofr-head em{font-style:normal;color:var(--blue)}
+.float-card--app .ofr-wait{font-size:.6rem}
+.mofr-card{background:#fff;border-radius:16px;padding:.6rem;box-shadow:0 10px 24px -14px rgba(16,60,140,.4)}
+.mofr-row{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.45rem}
+.mofr-who{display:flex;align-items:center;gap:.45rem}
+.mofr-who .ofr-av{width:36px;height:36px}
+.mofr-who b{font-size:.74rem;color:var(--ink)}
+.float-card--app .ofr-rate{font-size:.62rem}
+.float-card--app .ofr-price{font-size:.68rem;padding:.35rem .8rem}
+.float-card--app .ofr-price b{font-size:.95rem}
+.float-card--app .ofr-pick{font-size:.66rem;padding:.55rem .8rem;white-space:nowrap}
+.float-card--app .ofr-stats{margin-top:.2rem}
+.float-card--app .ofr-stats b{font-size:.72rem}.float-card--app .ofr-stats small{font-size:.54rem}
+.float-card--app .ofr-veh .vimg{width:30px;height:20px}
+.float-card--app{animation:float 5s ease-in-out infinite,fadeUp .8s .8s both}
+.veh-row > span{padding:2px;width:54px;height:46px}
+.vehicle__icon{padding:4px;width:72px;height:72px}

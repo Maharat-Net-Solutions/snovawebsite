@@ -61,17 +61,22 @@
       <svg class="route" viewBox="0 0 520 560" aria-hidden="true">
   <path id="routePath" d="M60 500 C 120 380, 40 300, 170 250 S 330 230, 300 140 S 420 40, 470 60" />
   <circle cx="60" cy="500" r="9" class="route__a"/><circle cx="470" cy="60" r="9" class="route__b"/>
-  <g class="route__bike"><circle r="16"/><text y="6" text-anchor="middle">🛵</text>
+  <g class="route__bike"><circle r="18"/><image href="{P()}assets/app/v-bike.png" x="-14" y="-14" width="28" height="28"/>
     <animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#routePath"/></animateMotion></g>
 </svg>
       <img src="assets/3d/parcel.webp" alt="" class="hero-float hero-float--parcel"><img src="assets/3d/wallet.webp" alt="" class="hero-float hero-float--wallet">
       <div class="phone phone--back"><img src="assets/customer-map.jpg" alt=""></div>
       <div class="phone phone--front"><img src="assets/customer-order.jpg" alt=""></div>
-      <div class="float-card float-card--offers">
-        <p class="float-card__title">Captain offers</p>
-        <div class="offer"><span class="avatar">A</span><div><b>Ahmed</b><small>★ 4.9 · Bike · 6 min</small></div><span class="offer__price">18 AED</span></div>
-        <div class="offer is-picked"><span class="avatar">K</span><div><b>Khalid</b><small>★ 4.8 · Bike · 4 min</small></div><span class="offer__price">20 AED</span></div>
-        <div class="offer"><span class="avatar">R</span><div><b>Rami</b><small>★ 4.7 · Car · 9 min</small></div><span class="offer__price">25 AED</span></div>
+      <div class="float-card float-card--offers float-card--app">
+        <div class="mofr-head"><b>Accepting couriers <em>1/5</em></b><span class="ofr-wait"><i class="ofr-spin"></i>Waiting for more<u></u></span></div>
+        <div class="mofr-card">
+          <div class="mofr-row">
+            <div class="mofr-who"><span class="ofr-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01M2 21h20"/></svg></span><b>Fast Line Delivery</b></div>
+            <span class="ofr-rate">★ 4.9 (128)</span>
+          </div>
+          <div class="mofr-row"><span class="ofr-price"><b>18</b> AED</span><span class="ofr-pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Choose this courier</span></div>
+          <div class="ofr-stats"><div><b>6 min ⏱️</b><small>Expected time</small></div><div><b class="ofr-green">128 📦</b><small>Completed</small></div><div class="ofr-veh"><img src="assets/app/v-bike.png" alt="" class="vimg"><b>Bike</b></div></div>
+        </div>
       </div>
       <div class="float-card float-card--live"><span class="dot-live"></span> Captain is on the way</div>
     </div>
@@ -177,7 +182,7 @@
             <div class="ofr-panel">
               <div class="ofr-head"><b>Accepting couriers <em><span data-acc>0</span>/5</em></b><span class="ofr-wait"><i class="ofr-spin"></i>Waiting for more couriers<u></u></span></div>
               <p class="ofr-sub">Choose the right courier. The order is confirmed as soon as you choose.</p>
-              <div class="ofr-search"><div class="sim-radar"><span></span><span></span><span></span><i>🛵</i></div><p>Finding couriers near you…</p></div>
+              <div class="ofr-search"><div class="sim-radar"><span></span><span></span><span></span><i><img src="assets/app/v-bike.png" alt="" class="vimg" data-radar-img></i></div><p>Finding couriers near you…</p></div>
               <div class="ofr-card" data-offer>
                 <div class="ofr-card__main">
                   <div class="ofr-who"><span class="ofr-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01M2 21h20"/></svg></span><b data-cap-co>Fast Line Delivery</b><button type="button" class="ofr-tip" data-vtip>👆 Tap to see the vehicle</button></div>
@@ -204,7 +209,7 @@
               <path d="M0 70 Q150 40 300 90" stroke="#fff" stroke-width="14" fill="none"/><path d="M90 0 L120 260" stroke="#fff" stroke-width="12"/><path d="M0 190 Q160 170 300 210" stroke="#fff" stroke-width="10" fill="none"/>
               <path id="simRoute" d="M40 220 C 90 200, 80 140, 140 130 S 230 110, 255 45" fill="none" stroke="#1673ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0"/>
               <circle cx="40" cy="220" r="8" fill="#13c39a"/><circle cx="255" cy="45" r="8" fill="#1673ff"/>
-              <g class="sim-bike"><circle r="15" fill="#fff" stroke="#1673ff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15">🛵</text></g>
+              <g class="sim-bike"><circle r="16" fill="#fff" stroke="#1673ff" stroke-width="2"/><image href="assets/app/v-bike.png" x="-12" y="-12" width="24" height="24"/></g>
             </svg>
             <div class="sim-captain"><span class="avatar avatar--sq" data-cap-av>FL</span><div><b data-cap-name>Khalid</b><small>★ <span data-cap-r>4.8</span> · <span data-cap-price></span> AED</small></div><span class="sim-call">💬</span></div>
             <ul class="sim-timeline"><li class="is-done">Order accepted</li><li data-tl="1">Picked up · photo ✓</li><li data-tl="2">On the way</li><li data-tl="3">Delivered</li></ul>
@@ -252,7 +257,7 @@
 </div></section>
 <section class="section section--dark" id="services"><div class="container">
   <div class="section-head section-head--light"><span class="eyebrow eyebrow--light">Flexible by design</span><h2>Everything from one app</h2><p>From a small envelope to a car that needs towing.</p></div>
-  <div class="vehicles vehicles--4"><a class="vehicle" href="send-documents.html"><div class="vehicle__icon">🛵</div><h3>Bike</h3><p>Fast same-day courier for documents, food and small parcels.</p></a><a class="vehicle" href="send-electronics.html"><div class="vehicle__icon">🚗</div><h3>Car</h3><p>For bigger bags, boxes and fragile items.</p></a><a class="vehicle" href="send-groceries.html"><div class="vehicle__icon">🚐</div><h3>Van</h3><p>Many boxes, stock deliveries and small moves.</p></a><a class="vehicle" href="send-furniture.html"><div class="vehicle__icon">🚚</div><h3>Truck</h3><p>Furniture, appliances and large loads.</p></a><a class="vehicle" href="send-roadside-assistance.html"><div class="vehicle__icon">🛻</div><h3>Roadside assistance</h3><p>Tow trucks for breakdowns and vehicle transport.</p></a><a class="vehicle" href="send-car-wash.html"><div class="vehicle__icon">🧽</div><h3>Car wash</h3><p>A mobile car wash that comes to you.</p></a><a class="vehicle" href="send-water-delivery.html"><div class="vehicle__icon">💧</div><h3>Water delivery</h3><p>Drinking water to your home or office.</p></a><a class="vehicle" href="deliver-dubai.html"><div class="vehicle__icon">🗺️</div><h3>Between emirates</h3><p>Send from one emirate to another.</p></a></div>
+  <div class="vehicles vehicles--4"><a class="vehicle" href="send-documents.html"><div class="vehicle__icon"><img src="assets/app/v-bike.png" alt="" class="vimg"></div><h3>Bike</h3><p>Fast same-day courier for documents, food and small parcels.</p></a><a class="vehicle" href="send-electronics.html"><div class="vehicle__icon"><img src="assets/app/v-car.png" alt="" class="vimg"></div><h3>Car</h3><p>For bigger bags, boxes and fragile items.</p></a><a class="vehicle" href="send-groceries.html"><div class="vehicle__icon"><img src="assets/app/v-van.png" alt="" class="vimg"></div><h3>Van</h3><p>Many boxes, stock deliveries and small moves.</p></a><a class="vehicle" href="send-furniture.html"><div class="vehicle__icon"><img src="assets/app/v-truck.png" alt="" class="vimg"></div><h3>Truck</h3><p>Furniture, appliances and large loads.</p></a><a class="vehicle" href="send-roadside-assistance.html"><div class="vehicle__icon"><img src="assets/app/v-tow.png" alt="" class="vimg"></div><h3>Roadside assistance</h3><p>Tow trucks for breakdowns and vehicle transport.</p></a><a class="vehicle" href="send-car-wash.html"><div class="vehicle__icon"><img src="assets/app/v-water.png" alt="" class="vimg"></div><h3>Car wash</h3><p>A mobile car wash that comes to you.</p></a><a class="vehicle" href="send-water-delivery.html"><div class="vehicle__icon">💧</div><h3>Water delivery</h3><p>Drinking water to your home or office.</p></a><a class="vehicle" href="deliver-dubai.html"><div class="vehicle__icon">🗺️</div><h3>Between emirates</h3><p>Send from one emirate to another.</p></a></div>
   <div class="service-types">
     <a href="delivery-urgent.html" class="service-type"><span class="service-type__badge">⚡ Urgent</span><h4>Top priority</h4><p>For anything that cannot wait.</p></a>
     <a href="delivery-normal.html" class="service-type"><span class="service-type__badge">🕐 Normal</span><h4>15% off</h4><p>Same-day delivery at a lower price.</p></a>
@@ -268,7 +273,7 @@
 
 <section class="section section--tint" id="companies"><div class="container split split--reverse">
   <div class="dash-preview reveal-side">
-    <div class="dash-preview__top"><span class="avatar avatar--sq">FL</span><div><b>Fast Line Delivery</b><small>🚚 Delivery · Bike</small></div><span class="badge-ok">★ 4.8</span></div>
+    <div class="dash-preview__top"><span class="avatar avatar--sq">FL</span><div><b>Fast Line Delivery</b><small><img src="assets/app/v-bike.png" alt="" class="vimg vimg--inline"> Delivery · Bike</small></div><span class="badge-ok">★ 4.8</span></div>
     <div class="dash-preview__row"><span class="avatar">A</span><b>Ahmed</b><span class="status status--online">Online</span><span class="status status--available">Available</span></div>
     <div class="dash-preview__row"><span class="avatar">K</span><b>Khalid</b><span class="status status--online">Online</span><span class="status status--busy">Busy</span></div>
     <div class="dash-preview__row"><span class="avatar">Y</span><b>Yousef</b><span class="status status--pending">Pending approval</span></div>
