@@ -206,19 +206,59 @@
   document.querySelectorAll('[data-sim]').forEach(sim => {
     const screens = [...sim.querySelectorAll('.sim-screen')], steps = [...sim.querySelectorAll('.sim-step')];
     const fareEl = sim.querySelector('[data-fare]');
-    let fare = 15, timers = [], cur = 0, chosen = null;
+    let fare = 0, timers = [], cur = 0, chosen = null;
     const clear = () => { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; };
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const app = sim.querySelector('.sim-screen--app');
+    const filled = () => app.querySelectorAll('.app-field.is-filled').length === 2;
+    // fare like the app: 0.00 until pickup & drop-off are set, then vehicle base × speed (24h = from 10 AED)
     const calc = () => {
-      const base = +sim.querySelector('.sim-chip.is-active').dataset.base;
-      const m = +sim.querySelector('.sim-speed.is-active').dataset.mult;
-      const target = Math.max(10, Math.round(base * m));
+      let target = 0;
+      if (filled()) {
+        const base = +app.querySelector('.app-rail__v.is-active').dataset.base;
+        const m = +app.querySelector('.app-seg__b.is-active').dataset.mult;
+        target = m === 0 ? Math.max(10, Math.round(base * .6)) : Math.max(10, Math.round(base * m));
+      }
       const from = fare, t0 = performance.now();
-      const tick = t => { const p = Math.min((t - t0) / 400, 1); fareEl.textContent = Math.round(from + (target - from) * p); if (p < 1) requestAnimationFrame(tick); };
+      const tick = t => { const p = Math.min((t - t0) / 450, 1), v = from + (target - from) * p; fareEl.textContent = target ? Math.round(v) + '.00' : '0.00'; if (p < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick); fare = target;
     };
-    sim.querySelectorAll('.sim-chip').forEach(c => c.addEventListener('click', () => { sim.querySelectorAll('.sim-chip').forEach(x => x.classList.toggle('is-active', x === c)); calc(); }));
-    sim.querySelectorAll('.sim-speed').forEach(c => c.addEventListener('click', () => { sim.querySelectorAll('.sim-speed').forEach(x => x.classList.toggle('is-active', x === c)); calc(); }));
+    // pickup / drop-off fields: type the address, drop the pin, draw the route
+    const fill = (f, instant) => new Promise(res => {
+      if (f.classList.contains('is-filled')) return res();
+      const txt = f.dataset.value, el = f.querySelector('.app-field__t');
+      f.classList.add('is-typing'); el.textContent = '';
+      let i = 0;
+      const step = () => {
+        el.textContent = txt.slice(0, ++i);
+        if (i < txt.length && !instant) setTimeout(step, 28);
+        else { el.textContent = txt; f.classList.remove('is-typing'); f.classList.add('is-filled'); app.classList.add('has-' + f.dataset.field); if (filled()) app.classList.add('has-route'); calc(); res(); }
+      };
+      step();
+    });
+    app.querySelectorAll('.app-field').forEach(f => f.addEventListener('click', () => fill(f)));
+    app.querySelectorAll('.app-rail__v').forEach(v => v.addEventListener('click', () => {
+      app.querySelectorAll('.app-rail__v').forEach(x => x.classList.toggle('is-active', x === v));
+      app.querySelector('[data-veh-img]').src = v.querySelector('img').src;
+      app.querySelector('[data-veh-name]').textContent = v.dataset.name;
+      app.querySelector('.app-veh').classList.remove('pop'); void app.offsetWidth; app.querySelector('.app-veh').classList.add('pop');
+      calc();
+    }));
+    app.querySelectorAll('.app-seg__b').forEach(b => b.addEventListener('click', () => { app.querySelectorAll('.app-seg__b').forEach(x => x.classList.toggle('is-active', x === b)); calc(); }));
+    app.querySelector('[data-photo]').addEventListener('click', e => e.currentTarget.classList.toggle('has-photo'));
+    app.querySelector('[data-send]').addEventListener('click', () => {
+      if (!filled()) {
+        const t = app.querySelector('[data-toast]'); t.classList.add('is-in'); setTimeout(() => t.classList.remove('is-in'), 1800);
+        app.querySelectorAll('.app-field:not(.is-filled)').forEach(f => { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); });
+        return;
+      }
+      go(1);
+    });
+    const autofill = async () => { for (const f of app.querySelectorAll('.app-field')) await fill(f, true); };
+    const reset = () => {
+      app.querySelectorAll('.app-field').forEach(f => { f.classList.remove('is-filled'); const el = f.querySelector('.app-field__t'); el.textContent = el.dataset.ph; });
+      app.classList.remove('has-a', 'has-b', 'has-route'); app.querySelector('[data-photo]').classList.remove('has-photo'); calc();
+    };
 
     const go = n => {
       clear(); cur = n;
@@ -273,9 +313,10 @@
         sim.querySelector('.sim-thanks').classList.add('is-in');
       });
     });
-    sim.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
-    steps.forEach(s => s.addEventListener('click', () => {
+    sim.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { if (+b.dataset.go === 0 && cur === 3) reset(); go(+b.dataset.go); }));
+    steps.forEach(s => s.addEventListener('click', async () => {
       const n = +s.dataset.step;
+      if (n > 0 && !filled()) await autofill();
       if (n === 2 && !chosen) chosen = sim.querySelector('.sim-offer[data-i="1"]');
       if (n === 2) chosen.click(); else go(n);
     }));

@@ -115,20 +115,44 @@
 </div></section>
 
 <section class="section section--sim" id="try"><div class="container">
-  <div class="section-head"><span class="eyebrow">Interactive demo</span><h2>Try the Snova experience right here</h2><p>Tap through a full order, from setting it up to rating your captain. Example prices for the demo only.</p></div>
+  <div class="section-head"><span class="eyebrow">Interactive demo</span><h2>Try the Snova experience right here</h2><p>The same screen as the real app. Tap the pickup and drop-off fields, pick a vehicle and a speed, then send. Example prices for the demo only.</p></div>
   <div class="sim" data-sim data-cur="AED">
-    <ol class="sim__steps"><li class="sim-step is-active" data-step="0"><span>1</span><div><b>Set up the order</b><small>Pick a service and a speed. The price updates instantly.</small></div></li><li class="sim-step" data-step="1"><span>2</span><div><b>Receive offers</b><small>Nearby captains send their offers. You compare and choose.</small></div></li><li class="sim-step" data-step="2"><span>3</span><div><b>Track live</b><small>Follow the captain on the map until the door.</small></div></li><li class="sim-step" data-step="3"><span>4</span><div><b>Delivered & rated</b><small>A proof photo, then you rate your captain.</small></div></li></ol>
+    <ol class="sim__steps"><li class="sim-step is-active" data-step="0"><span>1</span><div><b>Set pickup & drop-off</b><small>Tap the sender and recipient fields, pick a vehicle and a speed.</small></div></li><li class="sim-step" data-step="1"><span>2</span><div><b>Receive offers</b><small>Nearby captains send their offers. You compare and choose.</small></div></li><li class="sim-step" data-step="2"><span>3</span><div><b>Track live</b><small>Follow the captain on the map until the door.</small></div></li><li class="sim-step" data-step="3"><span>4</span><div><b>Delivered & rated</b><small>A proof photo, then you rate your captain.</small></div></li></ol>
     <div class="sim__device">
       <div class="sim__phone">
         <div class="sim__notch"></div>
         <div class="sim__status"><span>9:41</span><span>📶 🔋</span></div>
         <div class="sim__screens">
-          <div class="sim-screen is-active" data-screen="0">
-            <div class="sim-head"><img src="assets/logo.png" alt=""><b>New order</b></div>
-            <div class="sim-route"><p><i class="dot dot--g"></i>Dubai Marina</p><p><i class="dot dot--b"></i>Business Bay</p></div>
-            <small class="sim-label">Service</small><div class="sim-chips"><button type="button" class="sim-chip is-active" data-svc="parcel" data-base="15"><span>📦</span>Parcel</button><button type="button" class="sim-chip" data-svc="wash" data-base="45"><span>🧽</span>Car wash</button><button type="button" class="sim-chip" data-svc="van" data-base="60"><span>🚐</span>Van</button><button type="button" class="sim-chip" data-svc="tow" data-base="120"><span>🛻</span>Tow</button></div>
-            <small class="sim-label">Speed</small><div class="sim-speeds"><button type="button" class="sim-speed is-active" data-speed="urgent" data-mult="1.0"><span>⚡</span>Urgent</button><button type="button" class="sim-speed" data-speed="normal" data-mult="0.85"><span>🕐</span>Normal</button><button type="button" class="sim-speed" data-speed="24h" data-mult="0.7"><span>📦</span>24h</button></div>
-            <div class="sim-fare"><div><small>Estimated fare</small><b><span data-fare>15</span> AED</b></div><button type="button" class="sim-btn" data-go="1">Send order ➤</button></div>
+          <div class="sim-screen sim-screen--app is-active" data-screen="0">
+            <div class="app-map">
+              <svg viewBox="0 0 300 254" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="300" height="254" fill="#eef1f4"/>
+                <path d="M-10 40 Q120 20 310 60" stroke="#fff" stroke-width="10" fill="none"/><path d="M-10 120 Q150 100 310 140" stroke="#fff" stroke-width="12" fill="none"/>
+                <path d="M70 -10 L95 200" stroke="#fff" stroke-width="8"/><path d="M200 -10 L180 200" stroke="#fff" stroke-width="9"/>
+                <path d="M0 165 Q120 150 300 175" stroke="#d9e6f5" stroke-width="5" fill="none"/>
+                <rect x="110" y="70" width="40" height="22" rx="3" fill="#e3e7ec"/><rect x="215" y="85" width="30" height="20" rx="3" fill="#e3e7ec"/><rect x="20" y="70" width="30" height="30" rx="3" fill="#e6eee3"/>
+                <path class="app-route" d="M58 138 C 90 110, 120 120, 150 100 S 215 70, 236 52" fill="none" stroke="#1673ff" stroke-width="4" stroke-linecap="round"/>
+                <g class="app-pin app-pin--a" transform="translate(58 138)"><path d="M0 0c-7-9-11-14-11-20a11 11 0 1122 0c0 6-4 11-11 20z" fill="#13c39a"/><circle cy="-20" r="4" fill="#fff"/></g>
+                <g class="app-pin app-pin--b" transform="translate(236 52)"><path d="M0 0c-7-9-11-14-11-20a11 11 0 1122 0c0 6-4 11-11 20z" fill="#1673ff"/><circle cy="-20" r="4" fill="#fff"/></g>
+                <g class="app-me" transform="translate(140 150)"><circle r="16" fill="rgba(22,115,255,.18)"/><circle r="10" fill="#1673ff" stroke="#fff" stroke-width="3"/></g>
+              </svg>
+              <span class="app-fab app-fab--loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span><span class="app-fab app-fab--layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+              <div class="app-rail"><button type="button" class="app-rail__v is-active" data-veh="bike" data-base="15" data-name="Bike" title="Bike"><img src="assets/app/v-bike.png" alt="Bike"></button><button type="button" class="app-rail__v" data-veh="car" data-base="22" data-name="Car" title="Car"><img src="assets/app/v-car.png" alt="Car"></button><button type="button" class="app-rail__v" data-veh="truck" data-base="75" data-name="Truck" title="Truck"><img src="assets/app/v-truck.png" alt="Truck"></button><button type="button" class="app-rail__v" data-veh="van" data-base="50" data-name="Van" title="Van"><img src="assets/app/v-van.png" alt="Van"></button><button type="button" class="app-rail__v" data-veh="tow" data-base="120" data-name="Tow truck" title="Tow truck"><img src="assets/app/v-tow.png" alt="Tow truck"></button><button type="button" class="app-rail__v" data-veh="water" data-base="45" data-name="Car wash" title="Car wash"><img src="assets/app/v-water.png" alt="Car wash"></button></div>
+            </div>
+            <div class="app-sheet">
+              <span class="app-handle"></span>
+              <p class="app-title">Sender & recipient location</p>
+              <button type="button" class="app-field" data-field="a" data-value="Dubai Marina, JBR Walk"><i class="dot dot--g"></i><span class="app-field__t" data-ph="Sender (pickup) address or map link">Sender (pickup) address or map link</span><em class="app-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></em><em class="app-ic app-ic--g"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg></em></button>
+              <button type="button" class="app-field" data-field="b" data-value="Business Bay, Bay Avenue"><i class="dot dot--b"></i><span class="app-field__t" data-ph="Recipient (dropoff) address or map link">Recipient (dropoff) address or map link</span><em class="app-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></em><em class="app-ic app-ic--b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg></em></button>
+              <p class="app-title">Vehicle</p>
+              <div class="app-veh"><img src="assets/app/v-bike.png" alt="" data-veh-img><b data-veh-name>Bike</b></div>
+              <div class="app-row"><span class="app-input">Recipient name</span><span class="app-input" dir="ltr">🇦🇪 +971 <i>|</i> 5XXXXXXXX</span></div>
+              <div class="app-row"><span class="app-input app-input--sel">Package weight <i>⌄</i></span><span class="app-input app-input--sel">Package type <i>⌄</i></span></div>
+              <div class="app-seg"><button type="button" class="app-seg__b is-active" data-mult="1.0"><b>Urgent</b><small>Top priority</small></button><button type="button" class="app-seg__b" data-mult="0.85"><b>Normal</b><small>15% off</small></button><button type="button" class="app-seg__b" data-mult="0"><b>Within 24h</b><small>10 AED</small></button></div>
+              <div class="app-photos"><p>🖼️ Package photos</p><button type="button" class="app-photo" data-photo><span>＋</span><small>Add package photo</small></button></div>
+            </div>
+            <div class="app-fare"><div><small>Estimated fare</small><b>AED <span data-fare>0.00</span></b></div><button type="button" class="sim-btn" data-send>Send order <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+            <p class="app-toast" data-toast>Tap the pickup and drop-off fields first</p>
           </div>
           <div class="sim-screen" data-screen="1">
             <div class="sim-head"><button type="button" class="sim-back" data-go="0">‹</button><b>Captain offers</b></div>
