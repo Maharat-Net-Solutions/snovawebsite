@@ -317,22 +317,33 @@
       if (n === 2) track();
       if (n === 3) done();
     };
+    // offers screen = the app's "accepting couriers" screen: one courier accepts, others still awaited
+    const ETA = { bike: 2, car: 4, van: 7, cold: 8, rsa: 12, wash: 15 };
+    const offerCard = sim.querySelector('[data-offer]'), panel = sim.querySelector('.ofr-panel');
     const offers = () => {
-      const list = [...sim.querySelectorAll('.sim-offer')], hint = sim.querySelector('.sim-hint'), srch = sim.querySelector('.sim-searching');
-      list.forEach(o => { o.classList.remove('is-in'); o.querySelector('.sim-offer__price').textContent = Math.max(10, fare + +o.querySelector('.sim-offer__price').dataset.delta) + ' ' + sim.dataset.cur; });
-      hint.classList.remove('is-in'); srch.style.opacity = 1;
-      list.forEach((o, i) => later(() => o.classList.add('is-in'), 700 + i * 650));
-      later(() => { hint.classList.add('is-in'); srch.style.opacity = .4; }, 700 + list.length * 650);
+      const v = V[curV()], price = fare || 10;
+      sim.querySelector('[data-trk]').textContent = 'TRK-' + (10000 + Math.floor(Math.random() * 89999));
+      const dest = app.querySelector(curV() === 'wash' ? '[data-field="c"]' : '[data-field="b"]').dataset.value;
+      sim.querySelector('[data-to]').textContent = dest;
+      sim.querySelector('[data-ofr-price]').textContent = price;
+      sim.querySelector('[data-ofr-eta]').textContent = ETA[curV()];
+      sim.querySelectorAll('[data-ofr-vimg],[data-ofr-vimg2]').forEach(i => i.src = v.img);
+      sim.querySelectorAll('[data-ofr-vname],[data-ofr-vname2]').forEach(i => i.textContent = v.name);
+      sim.querySelector('[data-acc]').textContent = 0;
+      panel.classList.remove('has-offer'); offerCard.classList.remove('is-in', 'show-veh');
+      later(() => { panel.classList.add('has-offer'); offerCard.classList.add('is-in'); sim.querySelector('[data-acc]').textContent = 1; }, 1600);
     };
-    sim.querySelectorAll('.sim-offer').forEach(o => o.addEventListener('click', () => {
-      chosen = o;
-      sim.querySelector('[data-cap-name]').textContent = o.querySelector('b').textContent;
-      sim.querySelector('[data-cap-av]').textContent = o.querySelector('.avatar').textContent;
-      sim.querySelector('[data-cap-r]').textContent = o.querySelector('small').textContent.match(/[\d.]+/)[0];
-      sim.querySelector('[data-cap-price]').textContent = Math.max(10, fare + +o.querySelector('.sim-offer__price').dataset.delta);
-      sim.querySelector('[data-eta]').textContent = o.dataset.eta;
+    sim.querySelector('[data-vtip]').addEventListener('click', () => offerCard.classList.toggle('show-veh'));
+    const pickOffer = () => {
+      chosen = offerCard;
+      sim.querySelector('[data-cap-name]').textContent = sim.querySelector('[data-cap-co]').textContent;
+      sim.querySelector('[data-cap-r]').textContent = '—';
+      sim.querySelector('[data-cap-price]').textContent = sim.querySelector('[data-ofr-price]').textContent;
+      sim.querySelector('[data-eta]').textContent = ETA[curV()];
+      offerCard.dataset.eta = ETA[curV()];
       go(2);
-    }));
+    };
+    sim.querySelector('[data-pick]').addEventListener('click', pickOffer);
     const track = () => {
       const path = sim.querySelector('#simRoute'), bike = sim.querySelector('.sim-bike'), eta = sim.querySelector('[data-eta]');
       const len = path.getTotalLength(), total = 7000, start = +(chosen ? chosen.dataset.eta : 6), t0 = performance.now();
@@ -366,8 +377,7 @@
     steps.forEach(s => s.addEventListener('click', async () => {
       const n = +s.dataset.step;
       if (n > 0 && !filled()) await autofill();
-      if (n === 2 && !chosen) chosen = sim.querySelector('.sim-offer[data-i="1"]');
-      if (n === 2) chosen.click(); else go(n);
+      if (n === 2) { if (cur !== 1) offers(); pickOffer(); } else go(n);
     }));
   });
 

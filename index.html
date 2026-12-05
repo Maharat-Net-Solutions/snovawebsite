@@ -168,12 +168,33 @@
             <nav class="app-nav"><span class="is-active">🏠<small>Home</small></span><span>🏷️<small>Track</small></span><span>👤<small>Account</small></span></nav>
             <p class="app-toast" data-toast>Set the locations first</p>
           </div>
-          <div class="sim-screen" data-screen="1">
-            <div class="sim-head"><button type="button" class="sim-back" data-go="0">‹</button><b>Captain offers</b></div>
-            <div class="sim-radar"><span></span><span></span><span></span><i>🛵</i></div>
-            <p class="sim-searching">Finding captains near you…</p>
-            <div class="sim-offers"><button type="button" class="sim-offer" data-i="0" data-eta="6"><span class="avatar">A</span><div><b>Ahmed</b><small>★ 4.9 · <span data-eta-t>6</span> min</small></div><span class="sim-offer__price" data-delta="-2"></span></button><button type="button" class="sim-offer" data-i="1" data-eta="4"><span class="avatar">K</span><div><b>Khalid</b><small>★ 4.8 · <span data-eta-t>4</span> min</small></div><span class="sim-offer__price" data-delta="0"></span></button><button type="button" class="sim-offer" data-i="2" data-eta="9"><span class="avatar">R</span><div><b>Rami</b><small>★ 4.7 · <span data-eta-t>9</span> min</small></div><span class="sim-offer__price" data-delta="3"></span></button></div>
-            <p class="sim-hint">Tap an offer to choose your captain</p>
+          <div class="sim-screen sim-screen--offers" data-screen="1">
+            <div class="ofr-top"><span><b>Active</b> · 1</span><small>Sorted by shortest arrival time</small></div>
+            <div class="ofr-order">
+              <div class="ofr-order__r"><span class="ofr-trk"># <b data-trk>TRK-10495</b> <i>⧉</i></span><b class="ofr-dash">—</b></div>
+              <p><span>To: <em data-to>Business Bay, Bay Avenue</em></span><small>Waiting for courier</small></p>
+            </div>
+            <div class="ofr-panel">
+              <div class="ofr-head"><b>Accepting couriers <em><span data-acc>0</span>/5</em></b><span class="ofr-wait"><i class="ofr-spin"></i>Waiting for more couriers<u></u></span></div>
+              <p class="ofr-sub">Choose the right courier. The order is confirmed as soon as you choose.</p>
+              <div class="ofr-search"><div class="sim-radar"><span></span><span></span><span></span><i>🛵</i></div><p>Finding couriers near you…</p></div>
+              <div class="ofr-card" data-offer>
+                <div class="ofr-card__main">
+                  <div class="ofr-who"><span class="ofr-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-2v18M12 8h8v13M8 8h.01M8 12h.01M8 16h.01M16 12h.01M16 16h.01M2 21h20"/></svg></span><b data-cap-co>Fast Line Delivery</b><button type="button" class="ofr-tip" data-vtip>👆 Tap to see the vehicle</button></div>
+                  <span class="ofr-rate">★ — (0)</span>
+                  <span class="ofr-price"><b data-ofr-price>6</b> AED</span>
+                  <button type="button" class="ofr-pick" data-pick><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Choose this courier</button>
+                </div>
+                <div class="ofr-veh-pop"><img src="assets/app/v-bike.png" alt="" data-ofr-vimg><span><b data-ofr-vname>Bike</b><small dir="ltr">Dubai K 48213</small></span></div>
+                <div class="ofr-stats">
+                  <div><b><span data-ofr-eta>2</span> min ⏱️</b><small>Total expected delivery time</small></div>
+                  <div><b class="ofr-green">0 📦</b><small>Completed orders</small></div>
+                  <div class="ofr-veh"><img src="assets/app/v-bike.png" alt="" data-ofr-vimg2><b data-ofr-vname2>Bike</b></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="ofr-cancel" data-go="0">✕ Cancel order</button>
+            <nav class="app-nav"><span>🏠<small>Home</small></span><span class="is-active app-nav__track"><em class="app-nav__badge">📦 1 pending</em>🏷️<small>Track</small></span><span>👤<small>Account</small></span></nav>
           </div>
           <div class="sim-screen" data-screen="2">
             <div class="sim-head"><b>Live tracking</b><span class="sim-eta"><b data-eta>6</b> min</span></div>
@@ -185,7 +206,7 @@
               <circle cx="40" cy="220" r="8" fill="#13c39a"/><circle cx="255" cy="45" r="8" fill="#1673ff"/>
               <g class="sim-bike"><circle r="15" fill="#fff" stroke="#1673ff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15">🛵</text></g>
             </svg>
-            <div class="sim-captain"><span class="avatar" data-cap-av>K</span><div><b data-cap-name>Khalid</b><small>★ <span data-cap-r>4.8</span> · <span data-cap-price></span> AED</small></div><span class="sim-call">💬</span></div>
+            <div class="sim-captain"><span class="avatar avatar--sq" data-cap-av>FL</span><div><b data-cap-name>Khalid</b><small>★ <span data-cap-r>4.8</span> · <span data-cap-price></span> AED</small></div><span class="sim-call">💬</span></div>
             <ul class="sim-timeline"><li class="is-done">Order accepted</li><li data-tl="1">Picked up · photo ✓</li><li data-tl="2">On the way</li><li data-tl="3">Delivered</li></ul>
           </div>
           <div class="sim-screen" data-screen="3">
