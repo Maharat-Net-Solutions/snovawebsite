@@ -210,20 +210,49 @@
     const clear = () => { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; };
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
     const app = sim.querySelector('.sim-screen--app');
-    const filled = () => app.querySelectorAll('.app-field.is-filled').length === 2;
-    // fare like the app: 0.00 until pickup & drop-off are set, then vehicle base × speed (24h = from 10 AED)
+    const V = JSON.parse(app.dataset.vehJson);
+    const curV = () => app.dataset.v;
+    const fieldsFor = () => curV() === 'wash' ? ['c'] : ['a', 'b'];
+    const filled = () => fieldsFor().every(k => app.querySelector(`.app-field[data-field="${k}"]`).classList.contains('is-filled'));
+    // price like the app: "—" until the locations are set; 24h is a fixed price per vehicle; wash = package price
     const calc = () => {
       let target = 0;
       if (filled()) {
-        const base = +app.querySelector('.app-rail__v.is-active').dataset.base;
-        const m = +app.querySelector('.app-seg__b.is-active').dataset.mult;
-        target = m === 0 ? Math.max(10, Math.round(base * .6)) : Math.max(10, Math.round(base * m));
+        const v = V[curV()];
+        if (curV() === 'wash') {
+          const pk = app.querySelector('[data-pack] .app-opt.is-active');
+          target = pk ? +pk.dataset.price : 0;
+        } else {
+          const seg = app.querySelector('.app-seg__b.is-active'), m = +seg.dataset.mult;
+          target = m === 0 ? v.h24 : Math.round(v.base * m);
+        }
       }
       const from = fare, t0 = performance.now();
-      const tick = t => { const p = Math.min((t - t0) / 450, 1), v = from + (target - from) * p; fareEl.textContent = target ? Math.round(v) + '.00' : '0.00'; if (p < 1) requestAnimationFrame(tick); };
+      const tick = t => { const p = Math.min((t - t0) / 450, 1), val = from + (target - from) * p; fareEl.textContent = target ? Math.round(val) + '.00' : '—'; if (p < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick); fare = target;
     };
-    // pickup / drop-off fields: type the address, drop the pin, draw the route
+    // switch vehicle: every vehicle shows its own options (same as the app)
+    const setVehicle = k => {
+      const v = V[k]; app.dataset.v = k;
+      app.querySelector('[data-veh-img]').src = v.img; app.querySelector('[data-veh-name]').textContent = v.name;
+      app.querySelectorAll('.app-vpick__o').forEach(o => o.classList.toggle('is-active', o.dataset.veh === k));
+      sim.querySelectorAll('.sim-vsw').forEach(o => o.classList.toggle('is-active', o.dataset.veh === k));
+      const h = app.querySelector('[data-h24]'); if (v.h24) h.textContent = v.h24;
+      const segs = [...app.querySelectorAll('.app-seg__b')];
+      if (!segs.find(x => x.classList.contains('is-active') && x.offsetParent !== null) || (!v.h24 && segs[0].classList.contains('is-active'))) {
+        segs.forEach(x => x.classList.toggle('is-active', +x.dataset.mult === 1));
+      }
+      app.querySelector('.app-veh').classList.remove('pop'); void app.offsetWidth; app.querySelector('.app-veh').classList.add('pop');
+      app.classList.remove('vpick-open');
+      app.querySelector('.app-sheet').scrollTop = 0;
+      if (k === 'wash') { app.classList.remove('has-a', 'has-b', 'has-route'); if (app.querySelector('[data-field="c"]').classList.contains('is-filled')) app.classList.add('has-c'); }
+      else { app.classList.remove('has-c'); ['a', 'b'].forEach(x => { if (app.querySelector(`[data-field="${x}"]`).classList.contains('is-filled')) app.classList.add('has-' + x); }); if (filled()) app.classList.add('has-route'); }
+      calc();
+    };
+    app.querySelector('[data-vopen]').addEventListener('click', () => app.classList.toggle('vpick-open'));
+    app.querySelectorAll('.app-vpick__o').forEach(o => o.addEventListener('click', () => setVehicle(o.dataset.veh)));
+    sim.querySelectorAll('.sim-vsw').forEach(o => o.addEventListener('click', () => { if (cur !== 0) go(0); setVehicle(o.dataset.veh); }));
+    // location fields: type the address, drop the pin, draw the route
     const fill = (f, instant) => new Promise(res => {
       if (f.classList.contains('is-filled')) return res();
       const txt = f.dataset.value, el = f.querySelector('.app-field__t');
@@ -231,35 +260,55 @@
       let i = 0;
       const step = () => {
         el.textContent = txt.slice(0, ++i);
-        if (i < txt.length && !instant) setTimeout(step, 28);
-        else { el.textContent = txt; f.classList.remove('is-typing'); f.classList.add('is-filled'); app.classList.add('has-' + f.dataset.field); if (filled()) app.classList.add('has-route'); calc(); res(); }
+        if (i < txt.length && !instant) setTimeout(step, 26);
+        else { el.textContent = txt; f.classList.remove('is-typing'); f.classList.add('is-filled'); app.classList.add('has-' + f.dataset.field); if (curV() !== 'wash' && filled()) app.classList.add('has-route'); calc(); res(); }
       };
       step();
     });
     app.querySelectorAll('.app-field').forEach(f => f.addEventListener('click', () => fill(f)));
-    app.querySelectorAll('.app-rail__v').forEach(v => v.addEventListener('click', () => {
-      app.querySelectorAll('.app-rail__v').forEach(x => x.classList.toggle('is-active', x === v));
-      app.querySelector('[data-veh-img]').src = v.querySelector('img').src;
-      app.querySelector('[data-veh-name]').textContent = v.dataset.name;
-      app.querySelector('.app-veh').classList.remove('pop'); void app.offsetWidth; app.querySelector('.app-veh').classList.add('pop');
-      calc();
-    }));
+    // dropdowns (weight, package type, wash vehicle & package)
+    app.querySelectorAll('[data-sel]').forEach(sel => {
+      sel.querySelector('.app-input').addEventListener('click', () => {
+        const open = sel.classList.contains('is-open');
+        app.querySelectorAll('[data-sel]').forEach(x => x.classList.remove('is-open'));
+        if (!open) sel.classList.add('is-open');
+      });
+      sel.querySelectorAll('.app-opt').forEach(o => o.addEventListener('click', () => {
+        sel.querySelectorAll('.app-opt').forEach(x => x.classList.toggle('is-active', x === o));
+        const sp = sel.querySelector('.app-input span'); sp.textContent = o.textContent; sel.classList.add('is-set'); sel.classList.remove('is-open'); calc();
+      }));
+    });
     app.querySelectorAll('.app-seg__b').forEach(b => b.addEventListener('click', () => { app.querySelectorAll('.app-seg__b').forEach(x => x.classList.toggle('is-active', x === b)); calc(); }));
+    app.querySelectorAll('.app-rsa__c').forEach(b => b.addEventListener('click', () => app.querySelectorAll('.app-rsa__c').forEach(x => x.classList.toggle('is-active', x === b))));
+    app.querySelectorAll('.app-day__b').forEach(b => b.addEventListener('click', () => app.querySelectorAll('.app-day__b').forEach(x => x.classList.toggle('is-active', x === b))));
+    app.querySelectorAll('.app-time').forEach(b => b.addEventListener('click', () => {
+      app.querySelectorAll('.app-time').forEach(x => x.classList.toggle('is-active', x === b));
+      const w = b.parentElement; w.scrollTo({ left: b.offsetLeft - w.clientWidth / 2 + b.clientWidth / 2, behavior: 'smooth' });
+    }));
     app.querySelector('[data-photo]').addEventListener('click', e => e.currentTarget.classList.toggle('has-photo'));
+    const toast = msg => { const t = app.querySelector('[data-toast]'); if (msg) t.textContent = msg; t.classList.add('is-in'); setTimeout(() => t.classList.remove('is-in'), 1800); };
+    const toastText = app.querySelector('[data-toast]').textContent;
     app.querySelector('[data-send]').addEventListener('click', () => {
       if (!filled()) {
-        const t = app.querySelector('[data-toast]'); t.classList.add('is-in'); setTimeout(() => t.classList.remove('is-in'), 1800);
-        app.querySelectorAll('.app-field:not(.is-filled)').forEach(f => { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); });
+        toast(toastText);
+        app.querySelectorAll('.app-field:not(.is-filled)').forEach(f => { if (f.offsetParent) { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); } });
         return;
+      }
+      if (curV() === 'wash' && !app.querySelector('[data-pack] .app-opt.is-active')) {
+        const pk = app.querySelector('[data-pack]'); pk.classList.add('is-open', 'shake'); setTimeout(() => pk.classList.remove('shake'), 500); return;
       }
       go(1);
     });
-    const autofill = async () => { for (const f of app.querySelectorAll('.app-field')) await fill(f, true); };
+    const autofill = async () => {
+      for (const k of fieldsFor()) await fill(app.querySelector(`.app-field[data-field="${k}"]`), true);
+      if (curV() === 'wash' && !app.querySelector('[data-pack] .app-opt.is-active')) app.querySelector('[data-pack] .app-opt').click();
+    };
     const reset = () => {
       app.querySelectorAll('.app-field').forEach(f => { f.classList.remove('is-filled'); const el = f.querySelector('.app-field__t'); el.textContent = el.dataset.ph; });
-      app.classList.remove('has-a', 'has-b', 'has-route'); app.querySelector('[data-photo]').classList.remove('has-photo'); calc();
+      app.querySelectorAll('[data-sel]').forEach(sel => { sel.classList.remove('is-set', 'is-open'); sel.querySelectorAll('.app-opt').forEach(x => x.classList.remove('is-active')); const sp = sel.querySelector('.app-input span'); sp.textContent = sp.dataset.ph; });
+      app.classList.remove('has-a', 'has-b', 'has-c', 'has-route'); app.querySelector('[data-photo]').classList.remove('has-photo'); calc();
     };
-
+    setVehicle('bike');
     const go = n => {
       clear(); cur = n;
       screens.forEach((s, i) => s.classList.toggle('is-active', i === n));

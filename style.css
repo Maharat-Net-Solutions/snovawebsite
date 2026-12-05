@@ -1420,3 +1420,111 @@ code.code,.code-card__code,.dash-preview__code b,.code-result b{font-family:ui-m
 .app-fab{top:38px;width:34px;height:34px}
 .app-map{height:254px}
 .app-rail{top:76px}
+
+/* ---------- v12: demo screen per vehicle (matches the new app screens) ---------- */
+.app-map{height:150px}
+.app-map svg{height:100%}
+.app-fab--layers{top:34px;right:12px}
+.app-pin{opacity:0}
+.has-a .app-pin--a{opacity:1;transform:translate(58px,128px)}
+.has-b .app-pin--b{opacity:1;transform:translate(236px,48px)}
+.has-c .app-pin--c{opacity:1;transform:translate(150px,100px);animation:pinDrop .55s cubic-bezier(.3,1.6,.5,1)}
+.app-sheet{margin-top:-22px;border-radius:24px 24px 0 0;padding:6px 10px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 -10px 24px rgba(0,0,0,.08)}
+.app-handle{margin:0 auto}
+.app-chev{display:block;text-align:center;color:#9aa6b8;font-size:.7rem;line-height:.6;margin-bottom:2px}
+.app-field{margin:0;padding:4px 10px 4px 4px;gap:5px;background:#fff;border-color:#e3e8ef;flex-direction:row}
+[dir=rtl] .app-field{padding:4px 4px 4px 10px}
+.app-field .app-ic{width:24px;height:24px;background:#eef2f7;color:var(--blue)}
+.app-field .app-ic--pin{background:#1f6fff;color:#fff}
+.app-field .app-ic--chev{background:#eef2f7;color:#52627d;font-size:.7rem;font-style:normal}
+.app-field__t{font-size:.6rem}
+.dot--c{background:#14b8d4}
+.app-lbl{font-size:.62rem;font-weight:700;color:#52627d;text-align:end;margin:2px 2px 0}
+.app-vrow{display:flex;justify-content:flex-end}
+.app-veh{display:inline-flex;align-items:center;gap:6px;border:1px solid #e3e8ef;background:#fff;border-radius:999px;padding:5px 10px;box-shadow:0 4px 10px rgba(16,60,140,.08);cursor:pointer;font-family:inherit;margin:0}
+.app-veh img{width:26px;height:20px;border-radius:0;background:none;object-fit:contain;mix-blend-mode:multiply}
+.app-veh b{font-size:.68rem;color:var(--ink)}
+.app-veh::after{content:"⌄";font-size:.6rem;color:#9aa6b8;margin-top:-4px}
+.app-vpick{display:none;grid-template-columns:repeat(3,1fr);gap:4px;background:#f6f8fb;border:1px solid #e3e8ef;border-radius:14px;padding:6px}
+.vpick-open .app-vpick{display:grid;animation:fadeUp .25s both}
+.app-vpick__o{display:grid;justify-items:center;gap:2px;border:1px solid transparent;background:#fff;border-radius:10px;padding:5px 2px;cursor:pointer;font-family:inherit}
+.app-vpick__o img{height:20px;max-width:40px;object-fit:contain;mix-blend-mode:multiply}
+.app-vpick__o b{font-size:.56rem;color:var(--ink)}
+.app-vpick__o.is-active{border-color:var(--blue);background:#eef5ff}
+.app-row{margin:0}
+.app-input{background:#fff;padding:8px 10px;font-size:.6rem;border-radius:999px}
+.app-input--sel{width:100%;font-family:inherit;cursor:pointer;justify-content:space-between}
+.app-input--sel span{flex:1;text-align:end;overflow:hidden;text-overflow:ellipsis}
+.app-input--sel em{font-style:normal;font-size:.7rem}
+.app-sel{position:relative}
+.app-sel.is-set .app-input span{color:var(--ink);font-weight:600}
+.app-opts{display:none;position:absolute;z-index:6;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid #e3e8ef;border-radius:12px;box-shadow:0 10px 24px rgba(16,60,140,.18);padding:4px}
+.app-sel.is-open .app-opts{display:grid;animation:fadeUp .2s both}
+.app-opt{border:0;background:none;text-align:start;font:600 .6rem var(--font);color:var(--ink);padding:6px 8px;border-radius:8px;cursor:pointer}
+[lang=ar] .app-opt{font-family:"IBM Plex Sans Arabic",sans-serif}
+.app-opt:hover,.app-opt.is-active{background:#eef5ff;color:var(--blue)}
+.app-sel--full{width:100%}
+.app-sel.shake{animation:shake .4s}
+.app-seg{margin:0;background:#eef2f7}
+.app-seg__b small{font-size:.52rem}
+/* which options each vehicle has */
+.sim-screen--app .v-only-wash,.sim-screen--app .v-only-rsa{display:none}
+.sim-screen--app[data-v="wash"] .v-only-wash{display:block}
+.sim-screen--app[data-v="wash"] span.v-only-wash,.sim-screen--app[data-v="wash"] small.v-only-wash{display:inline}
+.sim-screen--app[data-v="wash"] .app-field.v-only-wash{display:flex}
+.sim-screen--app[data-v="rsa"] .v-only-rsa{display:block}
+.sim-screen--app[data-v="wash"] .v-hide-wash,.sim-screen--app[data-v="wash"] .v-pkg,.sim-screen--app[data-v="rsa"] .v-pkg{display:none}
+.sim-screen--app[data-v="bike"] .v-24,.sim-screen--app[data-v="rsa"] .v-24{display:none}
+.sim-screen--app[data-v="bike"] .app-seg,.sim-screen--app[data-v="rsa"] .app-seg{grid-template-columns:repeat(2,1fr)}
+.v-only-wash{display:grid;gap:6px}
+.sim-screen--app[data-v="wash"] div.v-only-wash{display:grid;gap:6px}
+/* RSA vehicle types */
+.app-rsa{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:4px}
+.app-rsa__c{display:grid;justify-items:center;gap:3px;border:1px solid #e3e8ef;background:#fff;border-radius:14px;padding:8px 2px;cursor:pointer;font-family:inherit;transition:.2s}
+.app-rsa__c img{height:22px;max-width:56px;object-fit:contain;mix-blend-mode:multiply}
+.app-rsa__c b{font-size:.54rem;color:var(--ink)}
+.app-rsa__c.is-active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(22,115,255,.15)}
+/* car wash: requested time */
+.app-when{border:1px solid #cdeee6;border-radius:16px;padding:8px;background:linear-gradient(180deg,#f4fbff,#fff)}
+.app-when__t{display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:.62rem;color:var(--ink);margin-bottom:6px}
+.app-when__t i{color:#e5484d;font-style:normal}
+.app-day{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.app-day__b{border:1px solid #e3e8ef;background:#fff;border-radius:999px;padding:6px;font:700 .6rem var(--font);color:#8a97ad;cursor:pointer}
+[lang=ar] .app-day__b{font-family:"Noto Kufi Arabic",sans-serif}
+.app-day__b.is-active{border-color:var(--blue);color:var(--ink);box-shadow:0 0 0 2px rgba(22,115,255,.1)}
+.app-wheel{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:#fff;border:1px solid #e9edf3;border-radius:14px;padding:6px;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.app-wheel::-webkit-scrollbar{display:none}
+.app-time{flex:0 0 48px;border:0;background:none;display:grid;cursor:pointer;color:#b8c2d1;font-family:inherit;padding:2px 0;border-radius:10px}
+.app-time b{font-size:.68rem}.app-time small{font-size:.48rem}
+.app-time.is-active{color:var(--ink);background:#eef5ff}
+/* photos, fare, nav */
+.app-photos{border:1.5px solid #cfdcf3;border-radius:16px;padding:6px;display:flex;justify-content:flex-end;background:#fff}
+.app-photos p{display:none}
+.app-photo{width:84px;height:66px;border:1.5px dashed #cfd8e6;background:#f7f9fc;border-radius:12px;font-size:.5rem;gap:2px}
+.app-photo span{font-size:.85rem}
+.app-fare{margin:2px 0 0;border-radius:999px;padding:5px 5px 5px 12px}
+[dir=rtl] .app-fare{padding:5px 12px 5px 5px}
+.app-fare b{font-size:.78rem;color:#52627d}
+.app-fare b [data-fare]{color:var(--blue);font-size:.95rem}
+.app-fare .sim-btn{padding:.6rem .9rem;font-size:.72rem;background:linear-gradient(180deg,#2b7bff,#0f4fd6);box-shadow:0 8px 18px -6px rgba(22,90,255,.7)}
+.app-note{font-size:.52rem;text-align:center;color:#52627d;font-weight:600}
+.app-nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #eef1f5;background:#fff;padding:6px 0 10px}
+.app-nav span{display:grid;justify-items:center;font-size:.85rem;filter:grayscale(1);opacity:.6}
+.app-nav small{font-size:.52rem;font-weight:700;color:#52627d}
+.app-nav span.is-active{filter:none;opacity:1}.app-nav span.is-active small{color:var(--blue)}
+.app-toast{bottom:64px}
+/* vehicle switcher next to the phone */
+.sim__left{display:grid;gap:1rem}
+.sim-vsw__l{font-weight:800;color:var(--ink);margin-top:.4rem}
+.sim-vsws{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.sim-vsw{display:flex;align-items:center;gap:.5rem;padding:.55rem .7rem;border-radius:14px;border:1px solid var(--glass-border);background:var(--glass);backdrop-filter:blur(12px);cursor:pointer;font:700 .82rem var(--font);color:var(--ink);transition:.2s}
+[lang=ar] .sim-vsw{font-family:"Noto Kufi Arabic",sans-serif}
+.sim-vsw img{width:34px;height:24px;object-fit:contain;mix-blend-mode:multiply}
+.sim-vsw:hover{transform:translateY(-2px)}
+.sim-vsw.is-active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,115,255,.12);color:var(--blue)}
+@media (max-width:1080px){.sim__left{order:2;width:100%;max-width:520px}}
+@media (max-width:600px){.sim-vsws{grid-template-columns:repeat(2,1fr)}}
+.app-sheet{overflow-x:hidden}
+.sim-screen--app[data-v="wash"] div.v-only-wash,.v-only-wash,.app-when{grid-template-columns:minmax(0,1fr);min-width:0}
+.app-when{overflow:hidden}
+.app-wheel{max-width:100%}
