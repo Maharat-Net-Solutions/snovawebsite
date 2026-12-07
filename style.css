@@ -1659,3 +1659,8 @@ code.code,.code-card__code,.dash-preview__code b,.code-result b{font-family:ui-m
 @media (max-width:800px){.reg-card{grid-template-columns:1fr;text-align:center;padding:2rem 1.4rem;justify-items:center}.reg-card__list,.store-row{justify-content:center}.reg-steps{justify-items:start;text-align:start}}
 .reg-card__ic--co{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),var(--grad);color:#fff;padding:0}
 .ico--co{width:72px;height:72px;stroke-width:1.5}
+/* fix: phones tilting in shared 3D space sliced through the offers card */
+.hero__visual{transform-style:flat}
+.hero__visual .phone{transform-style:flat}
+.hero__visual .float-card{z-index:5}
+.hero__visual .phone--front{z-index:3}
