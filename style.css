@@ -1664,3 +1664,12 @@ code.code,.code-card__code,.dash-preview__code b,.code-result b{font-family:ui-m
 .hero__visual .phone{transform-style:flat}
 .hero__visual .float-card{z-index:5}
 .hero__visual .phone--front{z-index:3}
+/* dropdowns: only one open at a time, solid glass so nothing shows through */
+.dd__menu{background:rgba(255,255,255,.97);z-index:60}
+.dd:hover .dd__menu,.dd.is-open .dd__menu{z-index:61}
+@media (hover:hover) and (min-width:1081px){
+  .nav:has(.dd:hover) .dd:not(:hover) .dd__menu{opacity:0;visibility:hidden;transition:opacity .08s,visibility 0s .08s}
+  .nav:has(.dd:hover) .dd:not(:hover) .dd__btn{background:none;color:var(--ink)}
+  .nav:has(.dd:hover) .dd:not(:hover) .dd__btn svg{transform:none}
+}
+.dd__menu{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}

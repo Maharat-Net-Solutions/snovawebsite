@@ -32,6 +32,7 @@
       if (open) { dd.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
     });
   });
+  if (matchMedia('(hover:hover) and (min-width:1081px)').matches) dds.forEach(dd => dd.addEventListener('mouseenter', () => dds.forEach(o => { if (o !== dd) { o.classList.remove('is-open'); o.querySelector('.dd__btn').setAttribute('aria-expanded', 'false'); } })));
   document.addEventListener('click', e => { if (!e.target.closest('.dd')) dds.forEach(o => o.classList.remove('is-open')); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') dds.forEach(o => o.classList.remove('is-open')); });
 
