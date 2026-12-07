@@ -1634,3 +1634,26 @@ code.code,.code-card__code,.dash-preview__code b,.code-result b{font-family:ui-m
 .float-card--app{animation:float 5s ease-in-out infinite,fadeUp .8s .8s both}
 .veh-row > span{padding:2px;width:54px;height:46px}
 .vehicle__icon{padding:4px;width:72px;height:72px}
+
+/* ---------- v15: blend opaque 3D images into the glass stages ---------- */
+.stage img[src*="3d/fleet.webp"],.stage img[src*="3d/captain-wash.webp"]{
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 62%,transparent 100%);
+  mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 62%,transparent 100%);
+  border-radius:0;filter:none}
+.stage--combo,.stage--side{background:radial-gradient(circle at 45% 45%,#eaf3ff 0%,#f3f8ff 55%,#f7faff 100%)}
+/* registration link card & captain download card */
+.reg-card{display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center;max-width:920px;margin:auto;padding:2.6rem;border-radius:32px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.reg-card__ic{width:150px;height:150px;border-radius:36px;background:radial-gradient(circle at 50% 40%,#fff,#e6f0ff);display:grid;place-items:center;padding:18px;box-shadow:inset 0 1px 0 #fff,0 20px 40px -20px rgba(22,115,255,.5);animation:bob 4s ease-in-out infinite}
+.reg-card__body h2{margin:.3rem 0 .6rem}
+.reg-card__list{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.6rem}
+.reg-card__list li{font-size:.85rem;font-weight:700;color:var(--navy);background:rgba(22,115,255,.08);border:1px solid rgba(22,115,255,.15);border-radius:999px;padding:.4rem .9rem}
+.reg-card__list li::before{content:"✓ ";color:var(--teal)}
+.reg-card__url{display:block;margin-top:.8rem;color:var(--muted);font-weight:600}
+.reg-card--app{grid-template-columns:auto 1fr}
+.reg-card__phone .phone{width:220px;position:relative}
+.reg-steps{list-style:none;display:grid;gap:.6rem;margin:1.2rem 0 1.6rem}
+.reg-steps li{display:flex;align-items:center;gap:.7rem;font-weight:700;color:var(--ink)}
+.reg-steps span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:.85rem;flex:none}
+.reg-card .store-row{margin-bottom:1rem}
+@media (max-width:800px){.reg-card{grid-template-columns:1fr;text-align:center;padding:2rem 1.4rem;justify-items:center}.reg-card__list,.store-row{justify-content:center}.reg-steps{justify-items:start;text-align:start}}
