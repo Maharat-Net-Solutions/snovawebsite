@@ -21,7 +21,7 @@
     { code: 'FAST-H7C2LD', phone: '50 999 8877', created: '2026-11-20', status: 'cancelled' }
   ];
   const WALLET = 3240;
-  const BIKE = new URL('assets/app/v-bike.png', document.querySelector('script[src$="fleet.js"]').src).href;
+  const BIKE = new URL('assets/app/v-bike.png', document.querySelector('script[src*="fleet.js"]').src).href;
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
